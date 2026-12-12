@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3f8">
+  <meta name="description" content="Un calendario para guardar tus horas trabajadas y celebrar tus logros.">
+  <title>Elena · Mi calendario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--paper:#f6f2e9;--card:#fffdf8;--ink:#292b28;--muted:#898b82;--line:#eeeadf;--green:#587a68;--green-dark:#3f6250;--green-soft:#e8eee8;--shadow:0 12px 36px #403b2c0e;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-width:320px;background:var(--paper)}button,input{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #9db9a5;outline-offset:3px}.app{width:min(1120px,calc(100% - 40px));margin:auto;padding:28px 0 52px}
+    .topbar,.brand,.sync-pill,.section-heading,.month-controls,.reward-head,.reward-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar{margin-bottom:32px}.brand{justify-content:flex-start;gap:12px}.brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:15px;background:var(--green);color:white;font-size:22px;box-shadow:0 5px 12px #587a6833}.brand-title{margin:0;font:800 17px/1.1 Manrope,sans-serif;letter-spacing:-.5px}.brand-subtitle{margin:4px 0 0;color:var(--muted);font-size:12px}.sync-pill{justify-content:flex-start;max-width:250px;padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:#777a71;font-size:12px}.sync-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#d3a959}.sync-pill.connected .sync-dot{background:#6ea17d}.sync-pill.error .sync-dot{background:#cf7565}
+    .intro{margin-bottom:22px}.eyebrow{margin:0 0 8px;color:var(--green);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}h1{margin:0;font:800 clamp(26px,4vw,36px)/1.2 Manrope,sans-serif;letter-spacing:-1.5px}.intro-copy{max-width:560px;margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.9fr);gap:20px;align-items:start}.column{display:grid;gap:20px;min-width:0}.card{min-width:0;padding:22px;border:1px solid #efeee4;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}.section-heading h2{margin:0;font:800 17px/1.3 Manrope,sans-serif;letter-spacing:-.4px}.month-controls{gap:9px}.month-label{min-width:112px;text-align:center;font-size:13px;font-weight:700;text-transform:capitalize}.icon-button{display:grid;width:34px;height:34px;place-items:center;border:1px solid var(--line);border-radius:11px;background:white;cursor:pointer}.icon-button:hover{background:var(--green-soft)}.today-button{padding:8px 11px;border:0;border-radius:10px;background:var(--green-soft);color:var(--green-dark);font-size:11px;font-weight:700;cursor:pointer}
+    .calendar{margin-top:20px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekdays{margin-bottom:7px}.weekdays span{padding:7px 0;color:#9a9b91;font-size:10px;font-weight:700;text-align:center;text-transform:uppercase}.day{display:flex;min-height:65px;flex-direction:column;align-items:center;gap:5px;margin:2px;padding:8px 2px 6px;border:1px solid transparent;border-radius:13px;background:transparent;cursor:pointer}.day:hover{background:#f8f6f0}.day-number{display:grid;width:27px;height:27px;place-items:center;border-radius:9px;font-size:12px}.day.outside{color:#c1c1b9}.day.selected{border-color:#dbe5dc;background:#edf2eb}.day.selected .day-number{background:var(--green);color:white;font-weight:700}.day.today:not(.selected) .day-number{box-shadow:inset 0 0 0 1px #91a993;color:var(--green-dark);font-weight:700}.day-hours{min-height:12px;color:var(--green-dark);font-size:9px;font-weight:700;white-space:nowrap}.day.outside .day-hours{color:#b7b7ad}.calendar-caption{display:flex;align-items:center;gap:7px;margin:12px 0 0;color:var(--muted);font-size:11px}.caption-dot{width:7px;height:7px;border-radius:50%;background:#92ae96}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{min-width:0;padding:13px 12px;border-radius:15px;background:#f8f6f0}.stat:nth-child(2){background:#edf2eb}.stat:nth-child(3){background:#fbf0e9}.stat-label{display:block;margin-bottom:6px;color:#85867e;font-size:10px;font-weight:600}.stat-value{display:block;font:800 clamp(15px,2vw,20px)/1.1 Manrope,sans-serif;letter-spacing:-.5px;white-space:nowrap}.stat-date{display:block;margin-top:5px;color:#9a9a91;font-size:9px}
+    .entry-card{padding:21px}.selected-date{margin:5px 0 16px;color:var(--muted);font-size:12px;text-transform:capitalize}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:13px;background:#f5f3ed}.tab{padding:9px 4px;border:0;border-radius:10px;background:transparent;color:#85867e;font-size:11px;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:white;color:var(--green-dark);box-shadow:0 2px 7px #3b3b3010}.entry-panel{min-height:175px;padding-top:17px}.entry-panel[hidden]{display:none}.panel-hint{margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.5}.quick-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action-button{min-height:43px;border:0;border-radius:12px;background:var(--green);color:white;font-size:12px;font-weight:700;cursor:pointer}.action-button:hover:not(:disabled){background:var(--green-dark)}.action-button.secondary{background:#f3e8e2;color:#905f50}.action-button:disabled{opacity:.48;cursor:not-allowed}.duration-label{margin:14px 0 7px;color:#84867e;font-size:10px;font-weight:700}.durations{display:flex;flex-wrap:wrap;gap:6px}.duration{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:white;color:#77796f;font-size:10px;cursor:pointer}.duration.active{border-color:#b9cbb9;background:var(--green-soft);color:var(--green-dark);font-weight:700}.field-row{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.field{display:grid;gap:6px;color:#77796f;font-size:10px;font-weight:700}.field input{width:100%;min-width:0;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:13px}.schedule-row{grid-template-columns:repeat(3,1fr)}.panel-submit{width:100%;margin-top:12px}
+    .reward-card{overflow:hidden;background:#f1f3eb}.reward-head{align-items:flex-start}.reward-title{margin:0;font:800 17px/1.3 Manrope,sans-serif;letter-spacing:-.4px}.reward-copy{margin:6px 0 0;color:#777d71;font-size:11px;line-height:1.55}.coin-pill{display:flex;flex:none;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e8d9ae;border-radius:99px;background:#fbf2d7;color:#75602d;font-size:11px;font-weight:700}.progress-info{display:flex;justify-content:space-between;gap:8px;margin:18px 0 7px;color:#7e8277;font-size:10px}.progress-track{height:7px;overflow:hidden;border-radius:99px;background:#dfe5da}.progress-fill{width:0;height:100%;border-radius:inherit;background:#789a7d;transition:width .3s}.reward-bottom{margin-top:15px}.reward-total{color:#747a70;font-size:10px;line-height:1.5}.gacha-button{min-width:132px;padding:11px 13px;border:0;border-radius:12px;background:#d08b6e;color:white;font-size:11px;font-weight:700;cursor:pointer}.gacha-button:hover:not(:disabled){background:#bd765b}.gacha-button:disabled{background:#c8c8bc;cursor:not-allowed}.closet{margin-top:19px;padding-top:16px;border-top:1px solid #dfe4d9}.closet-title{margin:0 0 10px;color:#75796f;font-size:10px;font-weight:700}.closet-list{display:flex;flex-wrap:wrap;gap:7px}.closet-item{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e2e5dc;border-radius:10px;background:#fafbf7;color:#62685f;font-size:10px;cursor:pointer}.closet-item.active{border-color:#91aa92;background:#e8eee5;color:#41634b;font-weight:700}.closet-empty{color:#888b80;font-size:10px}
+    .avatar-card{display:grid;grid-template-columns:minmax(110px,.75fr) 1.25fr;align-items:center;gap:13px;padding:14px 17px;border:1px solid #f0e6dc;border-radius:19px;background:#fff8f1}.avatar-stage{display:grid;min-height:148px;place-items:center;overflow:hidden;border-radius:15px;background:#f7e9dc}.pixel-avatar{width:105px;height:145px;image-rendering:pixelated;shape-rendering:crispEdges}.avatar-info h2{margin:0;font:800 15px/1.3 Manrope,sans-serif}.avatar-info p{margin:7px 0 0;color:#8c8279;font-size:10px;line-height:1.5}.outfit-name{display:inline-block;margin-top:10px;padding:6px 8px;border-radius:8px;background:white;color:#746456;font-size:10px;font-weight:700}.footer-note{margin:22px 4px 0;color:#9b9b91;font-size:10px;line-height:1.6;text-align:center}.toast{position:fixed;z-index:3;right:20px;bottom:max(20px,env(safe-area-inset-bottom));max-width:min(370px,calc(100vw - 40px));padding:13px 16px;border:1px solid #e4e6dc;border-radius:13px;background:#fffdf8;box-shadow:0 10px 35px #39392e1a;color:#434a40;font-size:12px;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translateY(0)}.toast.error{border-color:#edc9bd;color:#995849}
+    @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.right-column{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.entry-card{grid-row:span 2}.avatar-card{grid-template-columns:95px 1fr}.avatar-stage{min-height:132px}.pixel-avatar{width:88px;height:126px}}
+    @media(max-width:560px){.app{width:min(calc(100% - 24px),440px);padding-top:17px}.topbar{margin-bottom:25px}.sync-pill{max-width:154px;padding:8px 10px;font-size:10px}.brand-subtitle{font-size:10px}.card{padding:17px;border-radius:19px}.right-column{grid-template-columns:minmax(0,1fr)}.entry-card{grid-row:auto}.avatar-card{grid-template-columns:105px 1fr}.avatar-stage{min-height:148px}.pixel-avatar{width:100px;height:140px}.day{min-height:57px;gap:3px;margin:1px;padding-top:6px}.day-number{width:25px;height:25px;font-size:11px}.day-hours{font-size:8px}.stats{gap:6px}.stat{padding:11px 8px}.stat-value{font-size:15px}.today-button{padding:8px}.month-label{min-width:92px;font-size:12px}.month-controls{gap:5px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+  <style>
+    :root{--paper:#fff4f8;--card:#fffdfd;--ink:#593e58;--muted:#a0899f;--line:#f5deea;--green:#dc86ae;--green-dark:#a84e7b;--green-soft:#fbe5ef;--shadow:0 12px 36px rgba(181,111,149,.13)}
+    body{background:radial-gradient(circle at 8% 6%,#ffe4ef 0,transparent 24rem),radial-gradient(circle at 94% 24%,#f2e9ff 0,transparent 22rem),linear-gradient(145deg,#fff5f9,#fffaf1 60%,#f9f2ff);background-attachment:fixed}
+    .brand-mark{border:3px solid white;border-radius:17px;background:linear-gradient(145deg,#f6a8c8,#d877a6);box-shadow:0 7px 16px #cf7fa33b}
+    .intro{position:relative}.intro::after{position:absolute;top:3px;right:5%;color:#e795b8;content:"✧  ♡  ✧";font-size:21px;letter-spacing:7px;transform:rotate(-8deg)}
+    h1{background:linear-gradient(90deg,#92577f,#d77eaa 62%,#dcaa68);background-clip:text;color:transparent}
+    .card{border-color:#f6e2eb;border-radius:27px;box-shadow:0 14px 36px rgba(181,111,149,.11),0 3px 8px rgba(181,111,149,.05)}
+    .section-heading h2,.reward-title{color:#68455f}
+    .icon-button{border-color:#f3dbe7;background:#fff9fc;color:#a84e7b}.icon-button:hover,.today-button{background:#fbe5ef;color:#a84e7b}
+    .day:hover{background:#fff3f8}.day.selected{border-color:#f1cadd;background:#fff0f6}.day.selected .day-number{background:linear-gradient(145deg,#eea5c4,#d47ca4);box-shadow:0 4px 9px #d47ca43c}
+    .day.today:not(.selected) .day-number{box-shadow:inset 0 0 0 1px #e092b4;color:#a84e7b}
+    .day-hours,.calendar-caption{color:#b0648a}
+    .stat{background:#fff3f7}.stat:nth-child(2){background:#f3edff}.stat:nth-child(3){background:#fff5df}
+    .tabs{background:#faf1f7}.tab[aria-selected=true]{color:#a84e7b}.duration.active{border-color:#edb9d0;background:#fff0f6;color:#a84e7b}
+    .action-button{background:linear-gradient(135deg,#e996b8,#ce77a0);box-shadow:0 4px 10px #d47ca42b}.action-button:hover:not(:disabled){background:linear-gradient(135deg,#dd83a8,#bd638c)}
+    .action-button.secondary{background:#f0e9fb;color:#80659b;box-shadow:none}.action-button.secondary:hover:not(:disabled){background:#e8dcf7}
+    .reward-card{border-color:#f4dce8;background:linear-gradient(145deg,#fff0f6,#fff8eb 95%)}.coin-pill{border-color:#f5dda1;background:#fff4ce;color:#927031}
+    .progress-track{background:#f2dce7}.progress-fill{background:linear-gradient(90deg,#efacc6,#d881a8)}
+    .gacha-button{background:linear-gradient(135deg,#f2a0bf,#d8799e);box-shadow:0 5px 12px #d47ca43a}.gacha-button:hover:not(:disabled){background:linear-gradient(135deg,#e78cad,#c9668e)}
+    .closet{border-color:#f0dce8}.closet-item{border-color:#f2dfe9;background:#fffafd;color:#80657b}.closet-item.active{border-color:#e9a9c5;background:#fff0f6;color:#a84e7b}
+    .avatar-card{border-color:#f2dce8;border-radius:25px;background:linear-gradient(145deg,#fff0f6,#f5edff 68%,#fff5e6);box-shadow:0 12px 28px rgba(181,111,149,.1)}
+    .avatar-stage{position:relative;min-height:190px;border:1px solid #fff9fc;border-radius:21px;background:radial-gradient(ellipse at 48% 35%,#fffafc 0,#fce7f0 55%,#f5eafa 100%)}
+    .avatar-stage::after{position:absolute;top:11px;right:12px;color:#dc94b4;content:"✦";font-size:17px;animation:sparkle 2.4s ease-in-out infinite}
+    .avatar-info h2{color:#68455f}.avatar-info p{color:#947c91}.outfit-name{border:1px solid #f5e1eb;background:#fffafd;color:#a45b7e}
+    .footer-note{color:#a78fa0}.toast{border-color:#f1d9e6;background:#fffafd;box-shadow:0 10px 35px #8f54701a;color:#69475f}
+    @keyframes avatar-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @keyframes sparkle{0%,100%{opacity:.55;transform:scale(.85) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(12deg)}}
+    @media(max-width:560px){.intro::after{top:-3px;right:0;font-size:16px;letter-spacing:3px}}
+    .svg-library{position:absolute;width:0;height:0;overflow:hidden}
+    .welcome-screen{position:fixed;z-index:20;inset:0;display:grid;place-items:center;overflow:auto;padding:22px;background:radial-gradient(circle at 50% 35%,#ffdcec 0,transparent 23rem),linear-gradient(145deg,#fff1f8,#f7efff 56%,#fff5e3)}
+    .welcome-screen[hidden]{display:none}
+    .welcome-card{position:relative;width:min(440px,100%);overflow:hidden;padding:22px 26px 25px;border:1px solid #fff;border-radius:34px;background:rgba(255,253,255,.92);box-shadow:0 24px 70px rgba(184,104,151,.22),inset 0 0 0 5px rgba(255,255,255,.8);text-align:center;backdrop-filter:blur(12px)}
+    .welcome-card::before,.welcome-card::after{position:absolute;z-index:0;color:#f5c5dc;content:"✦";font-size:23px;animation:sparkle 2.4s ease-in-out infinite}
+    .welcome-card::before{top:29%;left:10%}.welcome-card::after{top:39%;right:9%;font-size:18px;animation-delay:.7s}
+    .welcome-badge{display:inline-block;padding:8px 13px;border:1px solid #f6dce9;border-radius:99px;background:#fff6fa;color:#ba6d94;font-size:10px;font-weight:800;letter-spacing:1.6px}
+    .welcome-art{position:relative;display:grid;height:245px;place-items:center;margin:8px auto 0}
+    .welcome-heart{position:absolute;width:min(100%,330px);height:230px;filter:drop-shadow(0 10px 18px rgba(224,90,150,.22))}
+    .welcome-art .welcome-pet{position:relative;z-index:1;width:178px;height:223px;max-height:none;filter:drop-shadow(0 12px 9px rgba(126,67,103,.18))}
+    .welcome-kicker{margin:2px 0 8px;color:#c57aa0;font-size:10px;font-weight:800;letter-spacing:1.8px}
+    .welcome-title{margin:0;color:#895376;font:800 clamp(23px,6vw,30px)/1.2 Manrope,sans-serif;letter-spacing:-.8px}
+    .welcome-copy{max-width:320px;margin:10px auto 18px;color:#987f94;font-size:13px;line-height:1.65}
+    .welcome-enter{width:100%;min-height:50px;border:0;border-radius:17px;background:linear-gradient(110deg,#f3a5c4,#d97da6 58%,#b687ca);box-shadow:0 8px 19px rgba(207,111,157,.25);color:#fff;font-size:14px;font-weight:800;cursor:pointer;transition:transform .18s,box-shadow .18s}
+    .welcome-enter:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(207,111,157,.34)}
+    .welcome-foot{margin:12px 0 0;color:#b29bad;font-size:10px}
+    .pet-avatar{width:min(99%,142px);height:auto;max-height:184px;image-rendering:auto;shape-rendering:geometricPrecision;filter:drop-shadow(0 7px 5px rgba(142,93,119,.15));animation:avatar-float 4s ease-in-out infinite}
+    .avatar-stage .pet-avatar{width:min(99%,142px)}
+    @media(max-width:800px){.avatar-stage{min-height:176px}.avatar-stage .pet-avatar{width:min(99%,130px);max-height:170px}}
+    @media(max-width:560px){.intro::after{top:-3px;right:0;font-size:16px;letter-spacing:3px}.avatar-stage{min-height:186px}.avatar-stage .pet-avatar{width:min(99%,138px);max-height:178px}.welcome-screen{padding:14px}.welcome-card{padding:19px 19px 22px;border-radius:29px}.welcome-art{height:220px}.welcome-heart{height:210px}.welcome-art .welcome-pet{width:160px;height:200px}}
+    @media(prefers-reduced-motion:reduce){.pet-avatar,.avatar-stage::after,.welcome-card::before,.welcome-card::after{animation:none}}
+  </style>
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="furShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5df"/><stop offset=".58" stop-color="#efd4b1"/><stop offset="1" stop-color="#c9987e"/></linearGradient>
+      <linearGradient id="earShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc0d3"/><stop offset="1" stop-color="#e78ca9"/></linearGradient>
+      <linearGradient id="catEye" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#54383f"/><stop offset="1" stop-color="#231c2b"/></linearGradient>
+      <linearGradient id="sweaterShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--avatar-shirt,#dc91b5)"/><stop offset="1" stop-color="#bd7199"/></linearGradient>
+      <linearGradient id="hatShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".48" stop-color="var(--avatar-hat,#91aa92)"/><stop offset="1" stop-color="#946d93"/></linearGradient>
+      <linearGradient id="tailShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9b786"/><stop offset="1" stop-color="#a8755a"/></linearGradient>
+      <symbol id="catDesign" viewBox="0 0 240 300">
+        <ellipse cx="120" cy="285" rx="72" ry="10" fill="#bf91a8" opacity=".22"/>
+        <path d="M163 230c25 15 45 4 43-15-1-10-9-17-19-17" fill="none" stroke="url(#tailShade)" stroke-width="18" stroke-linecap="round"/>
+        <path d="M181 203c8-5 16-2 20 4" fill="none" stroke="#f8d9bc" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path d="M53 280c-2-45 9-91 39-110 17-11 38-15 58-7 32 12 46 58 42 117z" fill="url(#furShade)"/>
+        <path d="M65 220c-13 12-17 37-16 60 12 10 29 9 39 1l8-47zM174 220c13 12 17 37 16 60-12 10-29 9-39 1l-8-47z" fill="#f3dcc3"/>
+        <path d="M77 189c19-20 66-26 88-3l11 77c-35 22-87 22-122 0z" fill="url(#sweaterShade)"/>
+        <path d="M77 195q42 20 88 0" fill="none" stroke="#fff4fa" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+        <path d="M84 213v45M157 213v45" stroke="#fff" stroke-width="3" opacity=".22"/>
+        <path d="M98 260c8 2 17 3 23 3v18c-12 7-26 6-37 0-3-7 2-17 14-21zM143 260c-8 2-16 3-23 3v18c12 7 26 6 37 0 3-7-2-17-14-21z" fill="#fff0d9"/>
+        <path d="M70 101 61 34q-1-9 7-5l49 49zM170 101l9-67q1-9-7-5l-49 49z" fill="url(#furShade)" stroke="#d3a789" stroke-width="3" stroke-linejoin="round"/>
+        <path d="m75 78-5-35 30 31zM165 78l5-35-30 31z" fill="url(#earShade)"/>
+        <ellipse cx="120" cy="112" rx="71" ry="66" fill="url(#furShade)" stroke="#d4ab8d" stroke-width="2"/>
+        <path d="M91 67q10-17 20-10M120 59q10-13 18 2M147 66q8-11 15-3" fill="none" stroke="#c28f6f" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+        <path d="M62 112c-8 7-13 16-15 26M65 124c-9 3-15 8-20 15M177 112c8 7 13 16 15 26M175 124c9 3 15 8 20 15" fill="none" stroke="#b88d7d" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="91" cy="119" rx="14" ry="18" fill="url(#catEye)"/><ellipse cx="149" cy="119" rx="14" ry="18" fill="url(#catEye)"/>
+        <ellipse cx="96" cy="111" rx="4" ry="5" fill="#fff"/><ellipse cx="154" cy="111" rx="4" ry="5" fill="#fff"/>
+        <circle cx="87" cy="126" r="2" fill="#fff" opacity=".8"/><circle cx="145" cy="126" r="2" fill="#fff" opacity=".8"/>
+        <ellipse cx="75" cy="145" rx="13" ry="6" fill="#f28ea8" opacity=".42"/><ellipse cx="165" cy="145" rx="13" ry="6" fill="#f28ea8" opacity=".42"/>
+        <path d="m112 139 8-6 8 6q-8 10-16 0z" fill="#d87991"/>
+        <path d="M120 145q-8 11-16 3M120 145q8 11 16 3" fill="none" stroke="#84515a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M91 180q29 17 58 0" fill="none" stroke="#e8b993" stroke-width="3" opacity=".7"/>
+        <g id="avatarBow" style="display:var(--avatar-bow-display,none)" stroke="#fff6fa" stroke-width="2">
+          <path d="M108 184q-22-19-22 1t22 5z" fill="var(--avatar-bow,#ef93b6)"/>
+          <path d="M132 184q22-19 22 1t-22 5z" fill="var(--avatar-bow,#ef93b6)"/>
+          <circle cx="120" cy="187" r="6" fill="#ffe5a9"/>
+        </g>
+        <g id="avatarHat" style="display:var(--avatar-hat-display,none)">
+          <path d="M56 96c7-31 34-48 65-48s57 17 64 48c-20-11-43-15-64-15S76 85 56 96z" fill="url(#hatShade)" stroke="#fff7fc" stroke-width="4"/>
+          <path d="M55 94c41-18 90-18 130 0-8 14-31 21-65 21s-57-7-65-21z" fill="var(--avatar-hat,#91aa92)" stroke="#fff7fc" stroke-width="3"/>
+          <circle cx="121" cy="68" r="7" fill="#fff5fb" opacity=".8"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <div id="welcomeScreen" class="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <span class="welcome-badge">✦ UN RINCONCITO PARA TI ✦</span>
+      <div class="welcome-art" aria-hidden="true">
+        <svg class="welcome-heart" viewBox="0 0 320 250"><path d="M160 221 39 108C-13 43 66-16 123 31l37 33 37-33c57-47 136 12 84 77z" fill="#f6a1c4"/><path d="M160 206 51 105C11 55 73 4 121 43l39 34 39-34c48-39 110 12 70 62z" fill="#f8bdd5" opacity=".52"/></svg>
+        <svg class="pet-avatar welcome-pet" viewBox="0 0 240 300" role="img" aria-label="Michi, tu gatita"><use href="#catDesign" width="240" height="300"/></svg>
+      </div>
+      <p class="welcome-kicker">ELENA &amp; MICHI · CLUB DE LAS HORITAS</p>
+      <h1 id="welcomeTitle" class="welcome-title">¡Qué alegría verte!</h1>
+      <p class="welcome-copy">Michi te guardó un huequito. Suma tus horas, gana moneditas y encuentra un look adorable para tu nueva compañera.</p>
+      <button id="enterApp" class="welcome-enter" type="button">Entrar a mi rinconcito ♡</button>
+      <p class="welcome-foot">Hecho con mucho cariño, para ti ✨</p>
+    </div>
+  </div>
+  <main id="appRoot" class="app" tabindex="-1" inert aria-hidden="true">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">🌸</div><div><p class="brand-title">Elena · Mi calendario</p><p class="brand-subtitle">Un ratito para ti, y otro para tus logros</p></div></div>
+      <div id="connectionStatus" class="sync-pill" role="status" aria-live="polite"><span class="sync-dot" aria-hidden="true"></span><span id="connectionText">Conectando…</span></div>
+    </header>
+    <section class="intro"><p class="eyebrow">Tu tiempo, a tu manera</p><h1>Hola, Elena <span aria-hidden="true">☀️</span></h1><p class="intro-copy">Apunta tus horas como prefieras, mira cómo va tu mes y celebra cada pequeño logro con Michi.</p></section>
+    <div class="layout">
+      <div class="column">
+        <section class="card" aria-labelledby="calendarTitle">
+          <div class="section-heading"><h2 id="calendarTitle">Tu calendario</h2><div class="month-controls"><button id="prevMonth" class="icon-button" type="button" aria-label="Mes anterior">‹</button><span id="monthLabel" class="month-label"></span><button id="nextMonth" class="icon-button" type="button" aria-label="Mes siguiente">›</button><button id="todayButton" class="today-button" type="button">Hoy</button></div></div>
+          <div class="calendar"><div class="weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div><div id="calendarDays" class="days" role="grid" aria-label="Días del mes"></div></div>
+          <p class="calendar-caption"><span class="caption-dot" aria-hidden="true"></span>Las horas aparecen debajo de cada día</p>
+          <div class="stats" aria-label="Resumen de horas">
+            <div class="stat"><span id="dayStatLabel" class="stat-label">Día seleccionado</span><strong id="dayStat" class="stat-value">0 h</strong><span id="selectedWeekday" class="stat-date"></span></div>
+            <div class="stat"><span id="weekStatLabel" class="stat-label">Esta semana</span><strong id="weekStat" class="stat-value">0 h</strong><span id="weekRange" class="stat-date"></span></div>
+            <div class="stat"><span id="monthStatLabel" class="stat-label">Este mes</span><strong id="monthStat" class="stat-value">0 h</strong><span id="monthStatName" class="stat-date"></span></div>
+          </div>
+        </section>
+        <section class="card reward-card" aria-labelledby="rewardTitle">
+          <div class="reward-head"><div><h2 id="rewardTitle" class="reward-title">Un premio por cada 7 horas</h2><p class="reward-copy">Cada 7 horas ganas una monedita para estrenar un conjunto de Michi 🐾</p></div><div class="coin-pill" aria-label="Monedas disponibles"><span aria-hidden="true">🪙</span><span id="coinBalance">0</span></div></div>
+          <div class="progress-info"><span id="progressLabel">0 h de 7 h para la próxima moneda</span><span id="progressPercent">0%</span></div><div class="progress-track" role="progressbar" aria-label="Progreso para la próxima moneda" aria-valuemin="0" aria-valuemax="420" aria-valuenow="0"><div id="progressFill" class="progress-fill"></div></div>
+          <div class="reward-bottom"><span id="rewardTotal" class="reward-total">0 horas registradas<br>Tu colección empieza aquí.</span><button id="gachaButton" class="gacha-button" type="button" disabled>Probar gachapón · 1 🪙</button></div>
+          <div class="closet"><p class="closet-title">El roperito de Michi <span id="closetCount">(0 prendas)</span></p><div id="closetList" class="closet-list"></div></div>
+        </section>
+      </div>
+      <div class="column right-column">
+        <section class="card entry-card" aria-labelledby="entryTitle">
+          <div class="section-heading"><h2 id="entryTitle">Apunta tus horas</h2><span aria-hidden="true">📝</span></div><p id="selectedDateLabel" class="selected-date"></p>
+          <div class="tabs" role="tablist" aria-label="Forma de registrar horas"><button class="tab" id="tabQuick" type="button" role="tab" aria-selected="true" aria-controls="panelQuick">Rápido</button><button class="tab" id="tabSchedule" type="button" role="tab" aria-selected="false" aria-controls="panelSchedule">Horario</button><button class="tab" id="tabManual" type="button" role="tab" aria-selected="false" aria-controls="panelManual">Manual</button></div>
+          <div id="panelQuick" class="entry-panel" role="tabpanel" aria-labelledby="tabQuick"><p class="panel-hint">Suma o corrige el tiempo de este día en un toque.</p><div class="quick-controls"><button id="quickAdd" class="action-button" type="button" disabled>＋ Añadir 30 min</button><button id="quickSubtract" class="action-button secondary" type="button" disabled>− Restar 30 min</button></div><p class="duration-label">Elige cuánto</p><div class="durations" aria-label="Duración rápida"><button class="duration" type="button" data-minutes="15">15 min</button><button class="duration active" type="button" data-minutes="30">30 min</button><button class="duration" type="button" data-minutes="60">1 hora</button><button class="duration" type="button" data-minutes="120">2 horas</button></div></div>
+          <div id="panelSchedule" class="entry-panel" role="tabpanel" aria-labelledby="tabSchedule" hidden><p class="panel-hint">El descanso se descuenta automáticamente. Si terminas después de medianoche, se cuenta en el día elegido.</p><div class="field-row schedule-row"><label class="field">Empiezo<input id="startTime" type="time" value="09:00"></label><label class="field">Termino<input id="endTime" type="time" value="17:00"></label><label class="field">Descanso (min)<input id="breakMinutes" type="number" min="0" max="1439" step="5" value="30" inputmode="numeric"></label></div><button id="saveSchedule" class="action-button panel-submit" type="button" disabled>Guardar horario</button></div>
+          <div id="panelManual" class="entry-panel" role="tabpanel" aria-labelledby="tabManual" hidden><p class="panel-hint">Escribe el tiempo exacto que quieres sumar o restar.</p><div class="field-row"><label class="field">Horas<input id="manualHours" type="number" min="0" max="24" step="1" value="1" inputmode="numeric"></label><label class="field">Minutos<input id="manualMinutes" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></label></div><div class="quick-controls" style="margin-top:12px"><button id="manualAdd" class="action-button" type="button" disabled>＋ Sumar tiempo</button><button id="manualSubtract" class="action-button secondary" type="button" disabled>− Restar tiempo</button></div></div>
+        </section>
+        <section class="avatar-card" aria-labelledby="avatarTitleText">
+          <div class="avatar-stage"><svg class="pet-avatar" viewBox="0 0 240 300" role="img" aria-label="Michi, la gatita de Elena"><use href="#catDesign" width="240" height="300"/></svg></div>
+          <div class="avatar-info"><h2 id="avatarTitleText">Michi, tu gatita</h2><p>Tu compañerita kawaii también se viste con cada premio del gachapón.</p><span id="outfitName" class="outfit-name">Suéter de inicio</span></div>
+        </section>
+      </div>
+    </div>
+    <p id="footerNote" class="footer-note">Tus horas y prendas se guardan en tu cuenta. En iPhone, puedes añadir esta web a la pantalla de inicio desde el menú Compartir de Safari.</p>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module">
+    const firebaseConfig = {
+      apiKey: "AIzaSyBdrTbVdGadlk2ICtbkUzQ9MtmCZogFK30",
+      authDomain: "randomlocke-c681d.firebaseapp.com",
+      databaseURL: "https://randomlocke-c681d-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "randomlocke-c681d",
+      storageBucket: "randomlocke-c681d.firebasestorage.app",
+      messagingSenderId: "719151682829",
+      appId: "1:719151682829:web:3f6d5bd33612f8bfde4c44",
+      measurementId: "G-01TFY1BN9Z"
+    };
+    const outfits = [
+      {id:"green-knit",name:"Suéter de matcha",emoji:"🍵",shirt:"#b1d4b8"},
+      {id:"rose-sweater",name:"Lacito fresa",emoji:"🎀",shirt:"#f4a8c8",bow:"#e979a8"},
+      {id:"lavender-top",name:"Jersey nube lila",emoji:"☁️",shirt:"#c0adeb"},
+      {id:"sunny-top",name:"Suéter solecito",emoji:"🌼",shirt:"#f3d37e",bow:"#ef9bb7"},
+      {id:"mint-hat",name:"Gorrito de nube",emoji:"🧢",shirt:"#b2ddcf",hat:"#9dd4c4"},
+      {id:"berry-hat",name:"Boina cerecita",emoji:"🍒",shirt:"#edb0c9",hat:"#d8799e"}
+    ];
+    const defaultState=()=>({entries:{},highestMilestone:0,coinsSpent:0,unlockedOutfits:[],equippedOutfit:"default"});
+    const today=new Date();
+    let selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    let shownMonth=new Date(today.getFullYear(),today.getMonth(),1);
+    let state=defaultState(),ready=false,quickMinutes=30,saveUserData,toastTimer;
+    const demoMode=new URLSearchParams(location.search).has("demo");
+    const $=(id)=>document.getElementById(id);
+    const dateKey=(date)=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+    const totalMinutes=(entries)=>Object.values(entries||{}).reduce((sum,value)=>sum+(Number.isFinite(value)?value:0),0);
+    const minutesFor=(date)=>state.entries[dateKey(date)]||0;
+    const formatHours=(minutes)=>{const hours=Math.floor(minutes/60),remainder=minutes%60;return remainder?`${hours} h ${remainder} min`:`${hours} h`;};
+    const monthName=(date)=>new Intl.DateTimeFormat("es-ES",{month:"long",year:"numeric"}).format(date);
+    const longDate=(date)=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);
+    function enterApp(){
+      $("welcomeScreen").hidden=true;
+      $("appRoot").inert=false;
+      $("appRoot").removeAttribute("aria-hidden");
+      $("appRoot").focus({preventScroll:true});
+    }
+    $("enterApp").addEventListener("click",enterApp);
+    window.scrollTo(0,0);
+    $("enterApp").focus();
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&!$("welcomeScreen").hidden)enterApp();
+    });
+
+    function normalizeState(raw){
+      const clean=defaultState();
+      if(!raw||typeof raw!=="object")return clean;
+      if(raw.entries&&typeof raw.entries==="object")for(const [key,value] of Object.entries(raw.entries))if(/^\d{4}-\d{2}-\d{2}$/.test(key)&&Number.isInteger(value)&&value>=0&&value<=1440)clean.entries[key]=value;
+      clean.highestMilestone=Number.isInteger(raw.highestMilestone)&&raw.highestMilestone>=0?raw.highestMilestone:0;
+      clean.coinsSpent=Number.isInteger(raw.coinsSpent)&&raw.coinsSpent>=0?raw.coinsSpent:0;
+      clean.unlockedOutfits=Array.isArray(raw.unlockedOutfits)?[...new Set(raw.unlockedOutfits.filter(id=>outfits.some(item=>item.id===id)))]:[];
+      clean.equippedOutfit=raw.equippedOutfit==="default"||clean.unlockedOutfits.includes(raw.equippedOutfit)?raw.equippedOutfit:"default";
+      return clean;
+    }
+    function setConnection(text,status=""){$("connectionText").textContent=text;$("connectionStatus").className=`sync-pill ${status}`.trim();}
+    function showToast(message,isError=false){const toast=$("toast");toast.textContent=message;toast.classList.toggle("error",isError);toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3300);}
+    function updateReadyControls(){document.querySelectorAll(".entry-panel button").forEach(button=>{button.disabled=!ready;});$("gachaButton").disabled=!ready||Math.max(0,state.highestMilestone-state.coinsSpent)<1||state.unlockedOutfits.length>=outfits.length;}
+    function renderCalendar(){
+      $("monthLabel").textContent=monthName(shownMonth);$("monthStatName").textContent=monthName(shownMonth);
+      const first=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1),offset=(first.getDay()+6)%7,count=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,0).getDate(),cellCount=Math.ceil((offset+count)/7)*7,start=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1-offset),grid=$("calendarDays");
+      grid.replaceChildren();
+      for(let index=0;index<cellCount;index++){
+        const date=new Date(start.getFullYear(),start.getMonth(),start.getDate()+index),key=dateKey(date),button=document.createElement("button");
+        button.type="button";button.className="day";button.setAttribute("role","gridcell");button.setAttribute("aria-label",`${longDate(date)}, ${formatHours(minutesFor(date))}`);
+        if(date.getMonth()!==shownMonth.getMonth())button.classList.add("outside");if(key===dateKey(selectedDate))button.classList.add("selected");if(key===dateKey(today))button.classList.add("today");
+        const number=document.createElement("span");number.className="day-number";number.textContent=String(date.getDate());
+        const hours=document.createElement("span");hours.className="day-hours";hours.textContent=minutesFor(date)?formatHours(minutesFor(date)).replace(" min","m").replace(" h ","h ").replace(" h","h"):"";
+        button.append(number,hours);button.addEventListener("click",()=>{
+          selectedDate=date;
+          if(date.getMonth()!==shownMonth.getMonth()||date.getFullYear()!==shownMonth.getFullYear())shownMonth=new Date(date.getFullYear(),date.getMonth(),1);
+          render();
+        });grid.append(button);
+      }
+    }
+    function renderStats(){
+      const weekday=(selectedDate.getDay()+6)%7,weekStart=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),selectedDate.getDate()-weekday),weekEnd=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+6);
+      let weekTotal=0;for(let i=0;i<7;i++)weekTotal+=minutesFor(new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+i));
+      const monthPrefix=`${shownMonth.getFullYear()}-${String(shownMonth.getMonth()+1).padStart(2,"0")}-`,monthTotal=Object.entries(state.entries).reduce((sum,[key,value])=>key.startsWith(monthPrefix)?sum+value:sum,0);
+      $("dayStat").textContent=formatHours(minutesFor(selectedDate));$("weekStat").textContent=formatHours(weekTotal);$("monthStat").textContent=formatHours(monthTotal);
+      $("selectedWeekday").textContent=selectedDate.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"short"});
+      const shortMonth=(date)=>new Intl.DateTimeFormat("es-ES",{month:"short"}).format(date);
+      $("weekRange").textContent=weekStart.getMonth()===weekEnd.getMonth()?`${weekStart.getDate()}–${weekEnd.getDate()} ${shortMonth(weekEnd)}`:`${new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short"}).format(weekStart)}–${new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short"}).format(weekEnd)}`;
+      $("dayStatLabel").textContent=dateKey(selectedDate)===dateKey(today)?"Hoy":"Día seleccionado";$("selectedDateLabel").textContent=longDate(selectedDate);
+      const currentWeekday=(today.getDay()+6)%7,currentWeekStart=new Date(today.getFullYear(),today.getMonth(),today.getDate()-currentWeekday);
+      $("weekStatLabel").textContent=dateKey(weekStart)===dateKey(currentWeekStart)?"Esta semana":"Semana seleccionada";
+      $("monthStatLabel").textContent=shownMonth.getFullYear()===today.getFullYear()&&shownMonth.getMonth()===today.getMonth()?"Este mes":"Mes seleccionado";
+    }
+    function renderCloset(){
+      const list=$("closetList");list.replaceChildren();
+      const items=[{id:"default",name:"Suéter de inicio",emoji:"🐾"},...outfits.filter(item=>state.unlockedOutfits.includes(item.id))];
+      for(const item of items){
+        const button=document.createElement("button");button.type="button";button.className=`closet-item${state.equippedOutfit===item.id?" active":""}`;button.disabled=!ready;button.setAttribute("aria-pressed",String(state.equippedOutfit===item.id));button.textContent=`${item.emoji} ${item.name}`;
+        button.addEventListener("click",async()=>{try{await saveUserData(current=>({...current,equippedOutfit:item.id}));}catch(error){showToast(`No se pudo guardar el look: ${error.message}`,true);}});
+        list.append(button);
+      }
+    }
+    function renderRewards(){
+      const allMinutes=totalMinutes(state.entries),coins=Math.max(0,state.highestMilestone-state.coinsSpent),progress=allMinutes%420,percent=Math.floor(progress/420*100);
+      $("coinBalance").textContent=String(coins);$("progressLabel").textContent=`${formatHours(progress)} de 7 h para la próxima moneda`;$("progressPercent").textContent=`${percent}%`;$("progressFill").style.width=`${percent}%`;$("progressFill").parentElement.setAttribute("aria-valuenow",String(progress));
+      $("rewardTotal").innerHTML=`${formatHours(allMinutes)} registradas en total<br>${allMinutes>=420?"¡Cada siete horas, una moneda!":"Cada hora te acerca a una sorpresa."}`;
+      $("gachaButton").disabled=!ready||coins<1||state.unlockedOutfits.length>=outfits.length;$("gachaButton").textContent=state.unlockedOutfits.length>=outfits.length?"¡Ropero completo!":"Abrir cápsula · 1 🪙";
+      $("closetCount").textContent=`(${state.unlockedOutfits.length} ${state.unlockedOutfits.length===1?"prenda":"prendas"})`;renderCloset();
+      const item=outfits.find(outfit=>outfit.id===state.equippedOutfit);
+      document.querySelectorAll(".pet-avatar").forEach(avatar=>{
+        avatar.style.setProperty("--avatar-shirt",item?item.shirt:"#efb3cb");
+        avatar.style.setProperty("--avatar-hat",item&&item.hat?item.hat:"#a8d7c6");
+        avatar.style.setProperty("--avatar-hat-display",item&&item.hat?"inline":"none");
+        avatar.style.setProperty("--avatar-bow",item&&item.bow?item.bow:"#ed83a9");
+        avatar.style.setProperty("--avatar-bow-display",item&&item.bow?"inline":"none");
+      });
+      $("outfitName").textContent=item?item.name:"Suéter de inicio";
+    }
+    function render(){renderCalendar();renderStats();renderRewards();updateReadyControls();}
+    async function applyWorkChange(delta){
+      if(!ready)return;const key=dateKey(selectedDate),before=state.highestMilestone,previous=state.entries[key]||0;
+      if(previous+delta>1440){showToast("Ese día no puede superar las 24 horas.",true);return;}
+      try{
+        await saveUserData(current=>{
+          const next=normalizeState(current),value=Math.max(0,Math.min(1440,(next.entries[key]||0)+delta));
+          if(value===0)delete next.entries[key];else next.entries[key]=value;
+          next.highestMilestone=Math.max(next.highestMilestone,Math.floor(totalMinutes(next.entries)/420));return next;
+        });
+        const earned=state.highestMilestone-before,actualChange=(state.entries[key]||0)-previous;
+        if(earned>0)showToast(`¡${earned===1?"Has ganado una moneda":`Has ganado ${earned} monedas`} por completar 7 horas! 🎉`);
+        else if(delta<0&&actualChange===0)showToast("Ese día ya está a cero.");
+        else showToast(delta>=0?"Horas guardadas. ¡Buen trabajo! 🌿":"Horas actualizadas.");
+      }catch(error){showToast(`No se pudieron guardar las horas: ${error.message}`,true);}
+    }
+    async function pullGacha(){
+      if(!ready)return;
+      if(state.highestMilestone-state.coinsSpent<1){showToast("Aún no tienes monedas para probar el gachapón.");return;}
+      let prize=null;
+      try{
+        await saveUserData(current=>{
+          const next=normalizeState(current);if(next.highestMilestone-next.coinsSpent<1)return null;
+          const available=outfits.filter(item=>!next.unlockedOutfits.includes(item.id));if(!available.length)return null;
+          prize=available[Math.floor(Math.random()*available.length)];next.coinsSpent+=1;next.unlockedOutfits.push(prize.id);next.equippedOutfit=prize.id;return next;
+        });
+        if(prize)showToast(`¡Te ha tocado ${prize.name}! Ya está en tu armario ${prize.emoji}`);
+      }catch(error){showToast(`No se pudo probar el gachapón: ${error.message}`,true);}
+    }
+    function switchTab(name){for(const panelName of ["Quick","Schedule","Manual"]){const active=panelName.toLowerCase()===name;$(`tab${panelName}`).setAttribute("aria-selected",String(active));$(`panel${panelName}`).hidden=!active;}}
+    function validateWholeNumber(input,min,max,label){const value=Number(input.value);if(!Number.isInteger(value)||value<min||value>max){showToast(`${label}: introduce un número entre ${min} y ${max}.`,true);input.focus();return null;}return value;}
+
+    $("prevMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);render();});
+    $("nextMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);render();});
+    $("todayButton").addEventListener("click",()=>{selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());shownMonth=new Date(today.getFullYear(),today.getMonth(),1);render();});
+    $("tabQuick").addEventListener("click",()=>switchTab("quick"));$("tabSchedule").addEventListener("click",()=>switchTab("schedule"));$("tabManual").addEventListener("click",()=>switchTab("manual"));
+    document.querySelectorAll(".duration").forEach(button=>button.addEventListener("click",()=>{quickMinutes=Number(button.dataset.minutes);document.querySelectorAll(".duration").forEach(item=>item.classList.toggle("active",item===button));const label=quickMinutes>=60?`${quickMinutes/60} h`:`${quickMinutes} min`;$("quickAdd").textContent=`＋ Añadir ${label}`;$("quickSubtract").textContent=`− Restar ${label}`;}));
+    $("quickAdd").addEventListener("click",()=>applyWorkChange(quickMinutes));$("quickSubtract").addEventListener("click",()=>applyWorkChange(-quickMinutes));
+    function applyManual(sign){
+      const hours=validateWholeNumber($("manualHours"),0,24,"Horas"),minutes=validateWholeNumber($("manualMinutes"),0,59,"Minutos");
+      if(hours===null||minutes===null)return;const amount=hours*60+minutes;if(amount===0){showToast("Escribe al menos un minuto.",true);return;}applyWorkChange(sign*amount);
+    }
+    $("manualAdd").addEventListener("click",()=>applyManual(1));$("manualSubtract").addEventListener("click",()=>applyManual(-1));
+    $("saveSchedule").addEventListener("click",()=>{
+      const start=$("startTime").value.split(":").map(Number),end=$("endTime").value.split(":").map(Number),pause=validateWholeNumber($("breakMinutes"),0,1439,"Descanso");
+      if(pause===null||start.length!==2||end.length!==2||!Number.isInteger(start[0])||!Number.isInteger(end[0])){if(pause!==null)showToast("Elige una hora de inicio y de fin.",true);return;}
+      let duration=end[0]*60+end[1]-start[0]*60-start[1];if(duration<=0)duration+=1440;duration-=pause;
+      if(duration<=0||duration>1440){showToast("El horario y el descanso no dan un tiempo de trabajo válido.",true);return;}applyWorkChange(duration);
+    });
+    $("gachaButton").addEventListener("click",pullGacha);
+
+    render();
+    if(demoMode){
+      try{
+        state=normalizeState(JSON.parse(localStorage.getItem("elena-calendar-demo")||"null"));ready=true;setConnection("Modo de prueba · solo aquí","connected");
+        $("footerNote").textContent="Modo de prueba: los cambios se guardan solo en este navegador. Para usar Firebase, abre la página sin ?demo y sigue los pasos de configuración.";
+        saveUserData=async update=>{const next=update(normalizeState(state));if(!next)return state;state=normalizeState(next);localStorage.setItem("elena-calendar-demo",JSON.stringify(state));render();return state;};render();
+      }catch(error){setConnection("No se pudo cargar la demo","error");showToast(`No se pudo iniciar el modo de prueba: ${error.message}`,true);}
+    }else{
+      try{
+        const [appModule,authModule,databaseModule]=await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")
+        ]);
+        const app=appModule.initializeApp(firebaseConfig),auth=authModule.getAuth(app),credential=await authModule.signInAnonymously(auth),userRef=databaseModule.ref(databaseModule.getDatabase(app),`users/${credential.user.uid}`);
+        saveUserData=async update=>{
+          const result=await databaseModule.runTransaction(userRef,current=>update(normalizeState(current)));
+          if(!result.committed)throw new Error("La actualización no se pudo completar. Comprueba tus monedas y vuelve a intentarlo.");
+          state=normalizeState(result.snapshot.val());render();return state;
+        };
+        databaseModule.onValue(userRef,snapshot=>{state=normalizeState(snapshot.val());ready=true;setConnection("Guardado en Firebase","connected");render();},error=>{
+          ready=false;setConnection("Error de acceso a Firebase","error");showToast(`Firebase no permite leer tus datos: ${error.message}. Revisa la configuración y las reglas de la base de datos.`,true);render();
+        });
+      }catch(error){
+        ready=false;setConnection("No se pudo conectar","error");$("footerNote").textContent="No se pudo conectar con Firebase. Comprueba tu conexión y la configuración indicada en README.md.";
+        showToast(`No se pudo iniciar Firebase: ${error.message}. Usa ?demo para probar la página sin sincronización.`,true);render();
+      }
+    }
+  </script>
+</body>
+</html>

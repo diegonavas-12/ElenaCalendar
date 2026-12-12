@@ -20,6 +20,8 @@
     .entry-card{padding:21px}.selected-date{margin:5px 0 16px;color:var(--muted);font-size:12px;text-transform:capitalize}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:13px;background:#f5f3ed}.tab{padding:9px 4px;border:0;border-radius:10px;background:transparent;color:#85867e;font-size:11px;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:white;color:var(--green-dark);box-shadow:0 2px 7px #3b3b3010}.entry-panel{min-height:175px;padding-top:17px}.entry-panel[hidden]{display:none}.panel-hint{margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.5}.quick-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action-button{min-height:43px;border:0;border-radius:12px;background:var(--green);color:white;font-size:12px;font-weight:700;cursor:pointer}.action-button:hover:not(:disabled){background:var(--green-dark)}.action-button.secondary{background:#f3e8e2;color:#905f50}.action-button:disabled{opacity:.48;cursor:not-allowed}.duration-label{margin:14px 0 7px;color:#84867e;font-size:10px;font-weight:700}.durations{display:flex;flex-wrap:wrap;gap:6px}.duration{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:white;color:#77796f;font-size:10px;cursor:pointer}.duration.active{border-color:#b9cbb9;background:var(--green-soft);color:var(--green-dark);font-weight:700}.field-row{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.field{display:grid;gap:6px;color:#77796f;font-size:10px;font-weight:700}.field input{width:100%;min-width:0;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:13px}.schedule-row{grid-template-columns:repeat(3,1fr)}.panel-submit{width:100%;margin-top:12px}
     .reward-card{overflow:hidden;background:#f1f3eb}.reward-head{align-items:flex-start}.reward-title{margin:0;font:800 17px/1.3 Manrope,sans-serif;letter-spacing:-.4px}.reward-copy{margin:6px 0 0;color:#777d71;font-size:11px;line-height:1.55}.coin-pill{display:flex;flex:none;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e8d9ae;border-radius:99px;background:#fbf2d7;color:#75602d;font-size:11px;font-weight:700}.progress-info{display:flex;justify-content:space-between;gap:8px;margin:18px 0 7px;color:#7e8277;font-size:10px}.progress-track{height:7px;overflow:hidden;border-radius:99px;background:#dfe5da}.progress-fill{width:0;height:100%;border-radius:inherit;background:#789a7d;transition:width .3s}.reward-bottom{margin-top:15px}.reward-total{color:#747a70;font-size:10px;line-height:1.5}.gacha-button{min-width:132px;padding:11px 13px;border:0;border-radius:12px;background:#d08b6e;color:white;font-size:11px;font-weight:700;cursor:pointer}.gacha-button:hover:not(:disabled){background:#bd765b}.gacha-button:disabled{background:#c8c8bc;cursor:not-allowed}.closet{margin-top:19px;padding-top:16px;border-top:1px solid #dfe4d9}.closet-title{margin:0 0 10px;color:#75796f;font-size:10px;font-weight:700}.closet-list{display:flex;flex-wrap:wrap;gap:7px}.closet-item{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e2e5dc;border-radius:10px;background:#fafbf7;color:#62685f;font-size:10px;cursor:pointer}.closet-item.active{border-color:#91aa92;background:#e8eee5;color:#41634b;font-weight:700}.closet-empty{color:#888b80;font-size:10px}
     .avatar-card{display:grid;grid-template-columns:minmax(110px,.75fr) 1.25fr;align-items:center;gap:13px;padding:14px 17px;border:1px solid #f0e6dc;border-radius:19px;background:#fff8f1}.avatar-stage{display:grid;min-height:148px;place-items:center;overflow:hidden;border-radius:15px;background:#f7e9dc}.pixel-avatar{width:105px;height:145px;image-rendering:pixelated;shape-rendering:crispEdges}.avatar-info h2{margin:0;font:800 15px/1.3 Manrope,sans-serif}.avatar-info p{margin:7px 0 0;color:#8c8279;font-size:10px;line-height:1.5}.outfit-name{display:inline-block;margin-top:10px;padding:6px 8px;border-radius:8px;background:white;color:#746456;font-size:10px;font-weight:700}.footer-note{margin:22px 4px 0;color:#9b9b91;font-size:10px;line-height:1.6;text-align:center}.toast{position:fixed;z-index:3;right:20px;bottom:max(20px,env(safe-area-inset-bottom));max-width:min(370px,calc(100vw - 40px));padding:13px 16px;border:1px solid #e4e6dc;border-radius:13px;background:#fffdf8;box-shadow:0 10px 35px #39392e1a;color:#434a40;font-size:12px;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translateY(0)}.toast.error{border-color:#edc9bd;color:#995849}
+    @media(max-width:1200px){.app{width:min(1120px,calc(100% - 32px));}.layout{grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr)}.avatar-card{grid-template-columns:118px 1fr}}
+    @media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.right-column{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.entry-card{grid-row:span 2}.avatar-card{grid-template-columns:118px 1fr}.avatar-stage{min-height:190px}}
     @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.right-column{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.entry-card{grid-row:span 2}.avatar-card{grid-template-columns:95px 1fr}.avatar-stage{min-height:132px}.pixel-avatar{width:88px;height:126px}}
     @media(max-width:560px){.app{width:min(calc(100% - 24px),440px);padding-top:17px}.topbar{margin-bottom:25px}.sync-pill{max-width:154px;padding:8px 10px;font-size:10px}.brand-subtitle{font-size:10px}.card{padding:17px;border-radius:19px}.right-column{grid-template-columns:minmax(0,1fr)}.entry-card{grid-row:auto}.avatar-card{grid-template-columns:105px 1fr}.avatar-stage{min-height:148px}.day{min-height:57px;gap:3px;margin:1px;padding-top:6px}.day-number{width:25px;height:25px;font-size:11px}.day-hours{font-size:8px}.stats{gap:6px}.stat{padding:11px 8px}.stat-value{font-size:15px}.today-button{padding:8px}.month-label{min-width:92px;font-size:12px}.month-controls{gap:5px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
@@ -58,15 +60,15 @@
     @keyframes sparkle{0%,100%{opacity:.55;transform:scale(.85) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(12deg)}}
     @media(max-width:560px){.intro::after{top:-3px;right:0;font-size:16px;letter-spacing:3px}}
     .svg-library{position:absolute;width:0;height:0;overflow:hidden}
-    .welcome-screen{position:fixed;z-index:20;inset:0;display:grid;place-items:center;overflow:auto;padding:22px;background:radial-gradient(circle at 50% 35%,#ffdcec 0,transparent 23rem),linear-gradient(145deg,#fff1f8,#f7efff 56%,#fff5e3)}
+    .welcome-screen{position:fixed;z-index:20;inset:0;display:grid;place-items:center;overflow:hidden;padding:22px;background:radial-gradient(circle at 50% 35%,#ffdcec 0,transparent 23rem),linear-gradient(145deg,#fff1f8,#f7efff 56%,#fff5e3)}
     .welcome-screen[hidden]{display:none}
-    .welcome-card{position:relative;width:min(440px,100%);overflow:hidden;padding:22px 26px 25px;border:1px solid #fff;border-radius:34px;background:rgba(255,253,255,.92);box-shadow:0 24px 70px rgba(184,104,151,.22),inset 0 0 0 5px rgba(255,255,255,.8);text-align:center;backdrop-filter:blur(12px)}
+    .welcome-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 44px);overflow-y:auto;padding:22px 26px 25px;border:1px solid #fff;border-radius:34px;background:rgba(255,253,255,.92);box-shadow:0 24px 70px rgba(184,104,151,.22),inset 0 0 0 5px rgba(255,255,255,.8);text-align:center;backdrop-filter:blur(12px)}
     .welcome-card::before,.welcome-card::after{position:absolute;z-index:0;color:#f5c5dc;content:"✦";font-size:23px;animation:sparkle 2.4s ease-in-out infinite}
     .welcome-card::before{top:29%;left:10%}.welcome-card::after{top:39%;right:9%;font-size:18px;animation-delay:.7s}
     .welcome-badge{display:inline-block;padding:8px 13px;border:1px solid #f6dce9;border-radius:99px;background:#fff6fa;color:#ba6d94;font-size:10px;font-weight:800;letter-spacing:1.6px}
-    .welcome-art{position:relative;display:grid;height:245px;place-items:center;margin:8px auto 0}
+    .welcome-art{position:relative;display:grid;height:260px;place-items:center;margin:4px auto 0}
     .welcome-heart{position:absolute;width:min(100%,330px);height:230px;filter:drop-shadow(0 10px 18px rgba(224,90,150,.22))}
-    .welcome-art .welcome-pet{position:relative;z-index:1;width:178px;height:223px;max-height:none;filter:drop-shadow(0 12px 9px rgba(126,67,103,.18))}
+    .welcome-art .welcome-pet{position:relative;z-index:1;width:198px;height:248px;max-height:none;filter:drop-shadow(0 12px 9px rgba(126,67,103,.18))}
     .welcome-kicker{margin:2px 0 8px;color:#c57aa0;font-size:10px;font-weight:800;letter-spacing:1.8px}
     .welcome-title{margin:0;color:#895376;font:800 clamp(23px,6vw,30px)/1.2 Manrope,sans-serif;letter-spacing:-.8px}
     .welcome-copy{max-width:320px;margin:10px auto 18px;color:#987f94;font-size:13px;line-height:1.65}
@@ -77,7 +79,7 @@
     .avatar-stage .pet-avatar{width:min(99%,142px)}
     @media(min-width:1200px){.avatar-stage{min-height:230px}.avatar-stage .pet-avatar{width:min(99%,174px);max-height:218px}.avatar-card{gap:20px;padding:20px 24px}.avatar-info h2{font-size:18px}.avatar-info p{font-size:12px}}
     @media(max-width:800px){.avatar-stage{min-height:176px}.avatar-stage .pet-avatar{width:min(99%,130px);max-height:170px}}
-    @media(max-width:560px){.intro::after{top:-3px;right:0;font-size:16px;letter-spacing:3px}.avatar-stage{min-height:186px}.avatar-stage .pet-avatar{width:min(99%,138px);max-height:178px}.welcome-screen{padding:14px}.welcome-card{padding:19px 19px 22px;border-radius:29px}.welcome-art{height:220px}.welcome-heart{height:210px}.welcome-art .welcome-pet{width:160px;height:200px}}
+    @media(max-width:560px){.intro::after{top:-3px;right:0;font-size:16px;letter-spacing:3px}.avatar-stage{min-height:186px}.avatar-stage .pet-avatar{width:min(99%,138px);max-height:178px}.welcome-screen{padding:10px}.welcome-card{width:min(410px,100%);max-height:calc(100dvh - 20px);overflow-y:auto;padding:16px 20px 18px;border-radius:29px}.welcome-badge{padding:6px 10px;font-size:9px}.welcome-art{height:215px;margin-top:2px}.welcome-heart{height:200px}.welcome-art .welcome-pet{width:168px;height:210px}.welcome-title{font-size:25px}.welcome-copy{margin:7px auto 12px;font-size:12px}.welcome-enter{min-height:46px}.welcome-foot{margin-top:8px}}
     @media(prefers-reduced-motion:reduce){.pet-avatar,.avatar-stage::after,.welcome-card::before,.welcome-card::after{animation:none}}
   </style>
 </head>
@@ -94,8 +96,9 @@
         <ellipse cx="120" cy="285" rx="72" ry="10" fill="#bf91a8" opacity=".22"/>
         <path d="M163 230c25 15 45 4 43-15-1-10-9-17-19-17" fill="none" stroke="url(#tailShade)" stroke-width="18" stroke-linecap="round"/>
         <path d="M181 203c8-5 16-2 20 4" fill="none" stroke="#f8d9bc" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-        <path d="M53 280c-2-45 9-91 39-110 17-11 38-15 58-7 32 12 46 58 42 117z" fill="url(#furShade)"/>
-        <path d="M65 220c-13 12-17 37-16 60 12 10 29 9 39 1l8-47zM174 220c13 12 17 37 16 60-12 10-29 9-39 1l-8-47z" fill="#f3dcc3"/>
+        <ellipse cx="120" cy="231" rx="92" ry="62" fill="url(#furShade)" stroke="#d3a789" stroke-width="2"/>
+        <ellipse cx="67" cy="247" rx="25" ry="43" fill="#f3dcc3" transform="rotate(8 67 247)"/>
+        <ellipse cx="173" cy="247" rx="25" ry="43" fill="#f3dcc3" transform="rotate(-8 173 247)"/>
         <g style="display:var(--avatar-sleeves-display,inline)" fill="url(#sweaterShade)" stroke="#fff4fa" stroke-width="2">
           <path d="M83 192c-13 3-21 16-21 32l22 10 14-27z"/>
           <path d="M157 192c13 3 21 16 21 32l-22 10-14-27z"/>
@@ -104,7 +107,7 @@
           <path d="M84 192c-14 3-20 14-20 25l19 8 15-22z"/>
           <path d="M156 192c14 3 20 14 20 25l-19 8-15-22z"/>
         </g>
-        <path d="M77 189c19-20 66-26 88-3l11 77c-35 22-87 22-122 0z" fill="url(#sweaterShade)"/>
+        <path d="M70 188c20-21 80-27 100-2l14 84c-37 25-91 25-128 0z" fill="url(#sweaterShade)"/>
         <path d="M77 195q42 20 88 0" fill="none" stroke="#fff4fa" stroke-width="5" stroke-linecap="round" opacity=".9"/>
         <path d="M84 213v45M157 213v45" stroke="#fff" stroke-width="3" opacity=".22"/>
         <path d="M79 254q42 17 95 0" fill="none" stroke="#fff7fc" stroke-width="3" opacity=".55"/>
@@ -116,10 +119,11 @@
         </g>
         <path d="M70 101 61 34q-1-9 7-5l49 49zM170 101l9-67q1-9-7-5l-49 49z" fill="url(#furShade)" stroke="#d3a789" stroke-width="3" stroke-linejoin="round"/>
         <path d="m75 78-5-35 30 31zM165 78l5-35-30 31z" fill="url(#earShade)"/>
-        <ellipse cx="120" cy="112" rx="71" ry="66" fill="url(#furShade)" stroke="#d4ab8d" stroke-width="2"/>
+        <ellipse cx="120" cy="112" rx="82" ry="70" fill="url(#furShade)" stroke="#d4ab8d" stroke-width="2"/>
+        <ellipse cx="120" cy="136" rx="55" ry="39" fill="#fff9e9" opacity=".54"/>
         <path d="M91 67q10-17 20-10M120 59q10-13 18 2M147 66q8-11 15-3" fill="none" stroke="#c28f6f" stroke-width="6" stroke-linecap="round" opacity=".8"/>
         <path d="M62 112c-8 7-13 16-15 26M65 124c-9 3-15 8-20 15M177 112c8 7 13 16 15 26M175 124c9 3 15 8 20 15" fill="none" stroke="#b88d7d" stroke-width="2.5" stroke-linecap="round"/>
-        <ellipse cx="91" cy="119" rx="14" ry="18" fill="url(#catEye)"/><ellipse cx="149" cy="119" rx="14" ry="18" fill="url(#catEye)"/>
+        <ellipse cx="91" cy="119" rx="17" ry="21" fill="url(#catEye)"/><ellipse cx="149" cy="119" rx="17" ry="21" fill="url(#catEye)"/>
         <ellipse cx="96" cy="111" rx="4" ry="5" fill="#fff"/><ellipse cx="154" cy="111" rx="4" ry="5" fill="#fff"/>
         <circle cx="87" cy="126" r="2" fill="#fff" opacity=".8"/><circle cx="145" cy="126" r="2" fill="#fff" opacity=".8"/>
         <ellipse cx="75" cy="145" rx="13" ry="6" fill="#f28ea8" opacity=".42"/><ellipse cx="165" cy="145" rx="13" ry="6" fill="#f28ea8" opacity=".42"/>
@@ -170,7 +174,7 @@
       <span class="welcome-badge">✦ UN RINCONCITO PARA TI ✦</span>
       <div class="welcome-art" aria-hidden="true">
         <svg class="welcome-heart" viewBox="0 0 320 250"><path d="M160 221 39 108C-13 43 66-16 123 31l37 33 37-33c57-47 136 12 84 77z" fill="#f6a1c4"/><path d="M160 206 51 105C11 55 73 4 121 43l39 34 39-34c48-39 110 12 70 62z" fill="#f8bdd5" opacity=".52"/></svg>
-        <svg class="pet-avatar welcome-pet" viewBox="0 0 240 300" role="img" aria-label="Michi, tu gatita"><use href="#catDesign" width="240" height="300"/></svg>
+        <svg class="pet-avatar welcome-pet" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Michi, tu gatita"><use href="#catDesign" width="240" height="300"/></svg>
       </div>
       <p class="welcome-kicker">ELENA &amp; MICHI · CLUB DE LAS HORITAS</p>
       <h1 id="welcomeTitle" class="welcome-title">¡Qué alegría verte!</h1>
@@ -223,7 +227,7 @@
           <div id="panelManual" class="entry-panel" role="tabpanel" aria-labelledby="tabManual" hidden><p class="panel-hint">Escribe el tiempo exacto que quieres sumar o restar.</p><div class="field-row"><label class="field">Horas<input id="manualHours" type="number" min="0" max="24" step="1" value="1" inputmode="numeric"></label><label class="field">Minutos<input id="manualMinutes" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></label></div><div class="quick-controls" style="margin-top:12px"><button id="manualAdd" class="action-button" type="button" disabled>＋ Sumar tiempo</button><button id="manualSubtract" class="action-button secondary" type="button" disabled>− Restar tiempo</button></div></div>
         </section>
         <section class="avatar-card" aria-labelledby="avatarTitleText">
-          <div class="avatar-stage"><svg class="pet-avatar" viewBox="0 0 240 300" role="img" aria-label="Michi, la gatita de Elena"><use href="#catDesign" width="240" height="300"/></svg></div>
+          <div class="avatar-stage"><svg class="pet-avatar" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Michi, la gatita de Elena"><use href="#catDesign" width="240" height="300"/></svg></div>
           <div class="avatar-info"><h2 id="avatarTitleText">Michi, tu gatita</h2><p>Tu compañerita kawaii también se viste con cada premio del gachapón.</p><span id="outfitName" class="outfit-name">Suéter de inicio</span></div>
         </section>
       </div>
@@ -235,6 +239,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyAmy_aFT5PmvP1po-xfK2Vc46aeXnyUsZk",
       authDomain: "elenacalendar.firebaseapp.com",
+      databaseURL: "https://elenacalendar-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "elenacalendar",
       storageBucket: "elenacalendar.firebasestorage.app",
       messagingSenderId: "903306114539",

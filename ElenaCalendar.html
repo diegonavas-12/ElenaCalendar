@@ -78,7 +78,6 @@
     @media(min-width:1200px){.avatar-stage{min-height:230px}.avatar-stage .pet-avatar{width:min(99%,174px);max-height:218px}.avatar-card{gap:20px;padding:20px 24px}.avatar-info h2{font-size:18px}.avatar-info p{font-size:12px}}
     @media(max-width:800px){.avatar-stage{min-height:176px}.avatar-stage .pet-avatar{width:min(99%,130px);max-height:170px}}
     @media(max-width:560px){.intro::after{top:-3px;right:0;font-size:16px;letter-spacing:3px}.avatar-stage{min-height:186px}.avatar-stage .pet-avatar{width:min(99%,138px);max-height:178px}.welcome-screen{padding:14px}.welcome-card{padding:19px 19px 22px;border-radius:29px}.welcome-art{height:220px}.welcome-heart{height:210px}.welcome-art .welcome-pet{width:160px;height:200px}}
-    .pet-avatar{display:block;aspect-ratio:4/5;overflow:visible}.avatar-stage .pet-avatar{margin:auto}.welcome-art .welcome-pet{display:block}
     @media(prefers-reduced-motion:reduce){.pet-avatar,.avatar-stage::after,.welcome-card::before,.welcome-card::after{animation:none}}
   </style>
 </head>
@@ -171,7 +170,7 @@
       <span class="welcome-badge">✦ UN RINCONCITO PARA TI ✦</span>
       <div class="welcome-art" aria-hidden="true">
         <svg class="welcome-heart" viewBox="0 0 320 250"><path d="M160 221 39 108C-13 43 66-16 123 31l37 33 37-33c57-47 136 12 84 77z" fill="#f6a1c4"/><path d="M160 206 51 105C11 55 73 4 121 43l39 34 39-34c48-39 110 12 70 62z" fill="#f8bdd5" opacity=".52"/></svg>
-        <svg class="pet-avatar welcome-pet" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Michi, tu gatita"><use href="#catDesign" width="240" height="300"/></svg>
+        <svg class="pet-avatar welcome-pet" viewBox="0 0 240 300" role="img" aria-label="Michi, tu gatita"><use href="#catDesign" width="240" height="300"/></svg>
       </div>
       <p class="welcome-kicker">ELENA &amp; MICHI · CLUB DE LAS HORITAS</p>
       <h1 id="welcomeTitle" class="welcome-title">¡Qué alegría verte!</h1>
@@ -224,7 +223,7 @@
           <div id="panelManual" class="entry-panel" role="tabpanel" aria-labelledby="tabManual" hidden><p class="panel-hint">Escribe el tiempo exacto que quieres sumar o restar.</p><div class="field-row"><label class="field">Horas<input id="manualHours" type="number" min="0" max="24" step="1" value="1" inputmode="numeric"></label><label class="field">Minutos<input id="manualMinutes" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"></label></div><div class="quick-controls" style="margin-top:12px"><button id="manualAdd" class="action-button" type="button" disabled>＋ Sumar tiempo</button><button id="manualSubtract" class="action-button secondary" type="button" disabled>− Restar tiempo</button></div></div>
         </section>
         <section class="avatar-card" aria-labelledby="avatarTitleText">
-          <div class="avatar-stage"><svg class="pet-avatar" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Michi, la gatita de Elena"><use href="#catDesign" width="240" height="300"/></svg></div>
+          <div class="avatar-stage"><svg class="pet-avatar" viewBox="0 0 240 300" role="img" aria-label="Michi, la gatita de Elena"><use href="#catDesign" width="240" height="300"/></svg></div>
           <div class="avatar-info"><h2 id="avatarTitleText">Michi, tu gatita</h2><p>Tu compañerita kawaii también se viste con cada premio del gachapón.</p><span id="outfitName" class="outfit-name">Suéter de inicio</span></div>
         </section>
       </div>
@@ -236,7 +235,6 @@
     const firebaseConfig = {
       apiKey: "AIzaSyAmy_aFT5PmvP1po-xfK2Vc46aeXnyUsZk",
       authDomain: "elenacalendar.firebaseapp.com",
-      databaseURL: "https://elenacalendar-default-rtdb.firebaseio.com",
       projectId: "elenacalendar",
       storageBucket: "elenacalendar.firebasestorage.app",
       messagingSenderId: "903306114539",

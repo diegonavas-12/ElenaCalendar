@@ -810,7 +810,7 @@
     /* =====================================================================
        LÓGICA DE CALENDARIO, FIREBASE Y GACHAPÓN
        ===================================================================== */
-    const defaultState=()=>({entries:{},highestMilestone:0,coinsSpent:0,unlockedOutfits:[],equippedItems:{shirt:"default",head:null,neck:null,hands:null}});
+    const defaultState=()=>({workEntries:{},coins:{earned:0,available:0,spent:0},unlockedOutfits:[],equippedItems:{shirt:"default",head:null,neck:null,hands:null}});
     const today=new Date();
     let selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
     let shownMonth=new Date(today.getFullYear(),today.getMonth(),1);
@@ -819,7 +819,7 @@
     const $=(id)=>document.getElementById(id);
     const dateKey=(date)=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
     const totalMinutes=(entries)=>Object.values(entries||{}).reduce((sum,value)=>sum+(Number.isFinite(value)?value:0),0);
-    const minutesFor=(date)=>state.entries[dateKey(date)]||0;
+    const minutesFor=(date)=>state.workEntries[dateKey(date)]||0;
     const formatHours=(minutes)=>{const hours=Math.floor(minutes/60),remainder=minutes%60;return remainder?`${hours} h ${remainder} min`:`${hours} h`;};
     const monthName=(date)=>new Intl.DateTimeFormat("es-ES",{month:"long",year:"numeric"}).format(date);
     const longDate=(date)=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);
@@ -847,9 +847,16 @@
     function normalizeState(raw){
       const clean=defaultState();
       if(!raw||typeof raw!=="object")return clean;
-      if(raw.entries&&typeof raw.entries==="object")for(const [key,value] of Object.entries(raw.entries))if(/^\d{4}-\d{2}-\d{2}$/.test(key)&&Number.isInteger(value)&&value>=0&&value<=1440)clean.entries[key]=value;
-      clean.highestMilestone=Number.isInteger(raw.highestMilestone)&&raw.highestMilestone>=0?raw.highestMilestone:0;
-      clean.coinsSpent=Number.isInteger(raw.coinsSpent)&&raw.coinsSpent>=0?raw.coinsSpent:0;
+      const workEntries=raw.workEntries||raw.entries;
+      if(workEntries&&typeof workEntries==="object")for(const [key,value] of Object.entries(workEntries))if(/^\d{4}-\d{2}-\d{2}$/.test(key)&&Number.isInteger(value)&&value>=0&&value<=1440)clean.workEntries[key]=value;
+      const currentMinutes=totalMinutes(clean.workEntries);
+      const legacyEarned=Number.isInteger(raw.highestMilestone)&&raw.highestMilestone>=0?raw.highestMilestone:0;
+      const normalizedEarned=raw.coins&&Number.isInteger(raw.coins.earned)&&raw.coins.earned>=0?raw.coins.earned:0;
+      const earned=Math.max(legacyEarned,normalizedEarned,Math.floor(currentMinutes/420));
+      const legacySpent=Number.isInteger(raw.coinsSpent)&&raw.coinsSpent>=0?raw.coinsSpent:0;
+      const normalizedSpent=raw.coins&&Number.isInteger(raw.coins.spent)&&raw.coins.spent>=0?raw.coins.spent:0;
+      const spent=Math.min(earned,Math.max(legacySpent,normalizedSpent));
+      clean.coins={earned,available:earned-spent,spent};
       clean.unlockedOutfits=Array.isArray(raw.unlockedOutfits)?[...new Set(raw.unlockedOutfits.filter(id=>outfits.some(item=>item.id===id)))]:[];
       if(raw.equippedItems&&typeof raw.equippedItems==="object"){
         for(const slot of ["shirt","head","neck","hands"]){
@@ -879,7 +886,7 @@
       return messages[error.code]||`No se pudo autenticar: ${error.message}`;
     }
     function showToast(message,isError=false){const toast=$("toast");toast.textContent=message;toast.classList.toggle("error",isError);toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3300);}
-    function updateReadyControls(){document.querySelectorAll(".entry-panel button").forEach(button=>{button.disabled=!ready;});$("gachaButton").disabled=!ready||Math.max(0,state.highestMilestone-state.coinsSpent)<1||state.unlockedOutfits.length>=outfits.length;}
+    function updateReadyControls(){document.querySelectorAll(".entry-panel button").forEach(button=>{button.disabled=!ready;});$("gachaButton").disabled=!ready||state.coins.available<1||state.unlockedOutfits.length>=outfits.length;}
     function renderCalendar(){
       $("monthLabel").textContent=monthName(shownMonth);$("monthStatName").textContent=monthName(shownMonth);
       const first=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1),offset=(first.getDay()+6)%7,count=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,0).getDate(),cellCount=Math.ceil((offset+count)/7)*7,start=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1-offset),grid=$("calendarDays");
@@ -900,7 +907,7 @@
     function renderStats(){
       const weekday=(selectedDate.getDay()+6)%7,weekStart=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),selectedDate.getDate()-weekday),weekEnd=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+6);
       let weekTotal=0;for(let i=0;i<7;i++)weekTotal+=minutesFor(new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+i));
-      const monthPrefix=`${shownMonth.getFullYear()}-${String(shownMonth.getMonth()+1).padStart(2,"0")}-`,monthTotal=Object.entries(state.entries).reduce((sum,[key,value])=>key.startsWith(monthPrefix)?sum+value:sum,0);
+      const monthPrefix=`${shownMonth.getFullYear()}-${String(shownMonth.getMonth()+1).padStart(2,"0")}-`,monthTotal=Object.entries(state.workEntries).reduce((sum,[key,value])=>key.startsWith(monthPrefix)?sum+value:sum,0);
       $("dayStat").textContent=formatHours(minutesFor(selectedDate));$("weekStat").textContent=formatHours(weekTotal);$("monthStat").textContent=formatHours(monthTotal);
       $("selectedWeekday").textContent=selectedDate.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"short"});
       const shortMonth=(date)=>new Intl.DateTimeFormat("es-ES",{month:"short"}).format(date);
@@ -934,7 +941,7 @@
       }
     }
     function renderRewards(){
-      const allMinutes=totalMinutes(state.entries),coins=Math.max(0,state.highestMilestone-state.coinsSpent),progress=allMinutes%420,percent=Math.floor(progress/420*100);
+      const allMinutes=totalMinutes(state.workEntries),coins=state.coins.available,progress=allMinutes%420,percent=Math.floor(progress/420*100);
       $("coinBalance").textContent=String(coins);$("progressLabel").textContent=`${formatHours(progress)} de 7 h para la próxima moneda`;$("progressPercent").textContent=`${percent}%`;$("progressFill").style.width=`${percent}%`;$("progressFill").parentElement.setAttribute("aria-valuenow",String(progress));
       $("rewardTotal").innerHTML=`${formatHours(allMinutes)} registradas en total<br>${allMinutes>=420?"¡Cada siete horas, una moneda!":"Cada hora te acerca a una sorpresa."}`;
       $("gachaButton").disabled=!ready||coins<1||state.unlockedOutfits.length>=outfits.length;$("gachaButton").textContent=state.unlockedOutfits.length>=outfits.length?"¡Ropero completo!":"Abrir cápsula · 1 🪙";
@@ -951,15 +958,17 @@
     }
     function render(){renderCalendar();renderStats();renderRewards();updateReadyControls();}
     async function applyWorkChange(delta){
-      if(!ready)return;const key=dateKey(selectedDate),before=state.highestMilestone,previous=state.entries[key]||0;
+      if(!ready)return;const key=dateKey(selectedDate),before=state.coins.earned,previous=state.workEntries[key]||0;
       if(previous+delta>1440){showToast("Ese día no puede superar las 24 horas.",true);return;}
       try{
         await saveUserData(current=>{
-          const next=normalizeState(current),value=Math.max(0,Math.min(1440,(next.entries[key]||0)+delta));
-          if(value===0)delete next.entries[key];else next.entries[key]=value;
-          next.highestMilestone=Math.max(next.highestMilestone,Math.floor(totalMinutes(next.entries)/420));return next;
+          const next=normalizeState(current),value=Math.max(0,Math.min(1440,(next.workEntries[key]||0)+delta));
+          if(value===0)delete next.workEntries[key];else next.workEntries[key]=value;
+          next.coins.earned=Math.max(next.coins.earned,Math.floor(totalMinutes(next.workEntries)/420));
+          next.coins.available=next.coins.earned-next.coins.spent;
+          return next;
         });
-        const earned=state.highestMilestone-before,actualChange=(state.entries[key]||0)-previous;
+        const earned=state.coins.earned-before,actualChange=(state.workEntries[key]||0)-previous;
         if(delta>0)stageViewer?.celebrate();
         if(earned>0)showToast(`¡${earned===1?"Has ganado una moneda":`Has ganado ${earned} monedas`} por completar 7 horas! 🎉`);
         else if(delta<0&&actualChange===0)showToast("Ese día ya está a cero.");
@@ -968,13 +977,13 @@
     }
     async function pullGacha(){
       if(!ready)return;
-      if(state.highestMilestone-state.coinsSpent<1){showToast("Aún no tienes monedas para probar el gachapón.");return;}
+      if(state.coins.available<1){showToast("Aún no tienes monedas para probar el gachapón.");return;}
       let prize=null;
       try{
         await saveUserData(current=>{
-          const next=normalizeState(current);if(next.highestMilestone-next.coinsSpent<1)return null;
+          const next=normalizeState(current);if(next.coins.available<1)return null;
           const available=outfits.filter(item=>!next.unlockedOutfits.includes(item.id));if(!available.length)return null;
-          prize=available[Math.floor(Math.random()*available.length)];next.coinsSpent+=1;next.unlockedOutfits.push(prize.id);next.equippedItems[prize.slot]=prize.id;return next;
+          prize=available[Math.floor(Math.random()*available.length)];next.coins.spent+=1;next.coins.available=next.coins.earned-next.coins.spent;next.unlockedOutfits.push(prize.id);next.equippedItems[prize.slot]=prize.id;return next;
         });
         if(prize){
           stageViewer?.celebrate();
@@ -1039,7 +1048,15 @@
             if(!result.committed)throw new Error("La actualización no se pudo completar. Comprueba tus monedas y vuelve a intentarlo.");
             state=normalizeState(result.snapshot.val());render();return state;
           };
-          databaseModule.onValue(userRef,snapshot=>{state=normalizeState(snapshot.val());ready=true;setConnection("Guardado en Firebase","connected");render();},error=>{
+          databaseModule.onValue(userRef,snapshot=>{
+            const raw=snapshot.val(),normalized=normalizeState(raw);
+            state=normalized;ready=true;setConnection("Guardado en Firebase","connected");render();
+            if(!raw||raw.workEntries===undefined||raw.coins===undefined){
+              databaseModule.set(userRef,normalized).catch(error=>{
+                ready=false;setConnection("Error de acceso a Firebase","error");showToast(`No se pudo ordenar los datos existentes: ${error.message}`,true);render();
+              });
+            }
+          },error=>{
             ready=false;setConnection("Error de acceso a Firebase","error");showToast(`Firebase no permite leer tus datos: ${error.message}. Revisa la configuración y las reglas de la base de datos.`,true);render();
           });
           $("authError").textContent="";

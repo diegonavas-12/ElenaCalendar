@@ -1051,7 +1051,11 @@
           databaseModule.onValue(userRef,snapshot=>{
             const raw=snapshot.val(),normalized=normalizeState(raw);
             state=normalized;ready=true;setConnection("Guardado en Firebase","connected");render();
-            if(!raw||raw.workEntries===undefined||raw.coins===undefined){
+            const needsSchemaUpdate=!raw||raw.workEntries===undefined||raw.coins===undefined||
+              raw.entries!==undefined||raw.highestMilestone!==undefined||raw.coinsSpent!==undefined||
+              normalized.coins.available!==raw?.coins?.available||normalized.coins.earned!==raw?.coins?.earned||
+              normalized.coins.spent!==raw?.coins?.spent;
+            if(needsSchemaUpdate){
               databaseModule.set(userRef,normalized).catch(error=>{
                 ready=false;setConnection("Error de acceso a Firebase","error");showToast(`No se pudo ordenar los datos existentes: ${error.message}`,true);render();
               });

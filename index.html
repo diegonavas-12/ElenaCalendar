@@ -161,6 +161,7 @@
               <button class="closet-filter" type="button" data-slot="head" aria-pressed="false">Cabeza</button>
               <button class="closet-filter" type="button" data-slot="neck" aria-pressed="false">Cuello</button>
               <button class="closet-filter" type="button" data-slot="hands" aria-pressed="false">Patitas</button>
+                  <button class="closet-filter" type="button" data-slot="prop" aria-pressed="false">Accesorios</button>
             </div>
             <div id="closetList" class="closet-list" aria-live="polite"></div>
           </div>
@@ -229,7 +230,15 @@
       {id:"gloves-paw",name:"Manoplas patita",emoji:"🐾",slot:"hands",gloves:"#e9b18f"},
       {id:"gloves-star",name:"Guantes estrellita",emoji:"⭐",slot:"hands",gloves:"#c2a8e6"},
       {id:"mittens-heart",name:"Manoplas corazón",emoji:"💝",slot:"hands",gloves:"#ed9cbb"},
-      {id:"gloves-cloud",name:"Guantes de nube",emoji:"☁️",slot:"hands",gloves:"#a6d2d7"}
+      {id:"gloves-cloud",name:"Guantes de nube",emoji:"☁️",slot:"hands",gloves:"#a6d2d7"},
+      {id:"prop-skate",name:"Patineta arcoíris",emoji:"🛹",slot:"prop",prop:"skate",propColor:"#ed87ab"},
+      {id:"prop-skate-mint",name:"Patineta menta",emoji:"🛹",slot:"prop",prop:"skate",propColor:"#90cbb9"},
+      {id:"prop-surf",name:"Tabla de surf rosa",emoji:"🏄",slot:"prop",prop:"surf",propColor:"#ef9ebc"},
+      {id:"prop-surf-blue",name:"Tabla de surf cielo",emoji:"🏄",slot:"prop",prop:"surf",propColor:"#91bdd5"},
+      {id:"prop-moto",name:"Moto pastel",emoji:"🏍️",slot:"prop",prop:"moto",propColor:"#d9779f"},
+      {id:"prop-scooter",name:"Scooter lavanda",emoji:"🛵",slot:"prop",prop:"scooter",propColor:"#b19bd2"},
+      {id:"prop-ball",name:"Pelota de playa",emoji:"🏐",slot:"prop",prop:"ball",propColor:"#ef9bb6"},
+      {id:"prop-basketball",name:"Balón de básquet",emoji:"🏀",slot:"prop",prop:"basketball",propColor:"#dd9a65"}
     ];
 
     /* =====================================================================
@@ -297,6 +306,99 @@
       const matNeck = clayMat("#ed789e");
       const matGlove = clayMat("#e9b18f");
       const matGold = clayMat("#f5cf6b", { roughness: 0.35, metalness: 0.25 });
+
+      // Accesorios 3D junto a Michi
+      const propGroup = new THREE.Group();
+      propGroup.position.set(1.12, 0.08, 0.48);
+      propGroup.scale.setScalar(0.78);
+      scene.add(propGroup);
+      const propSkate = new THREE.Group();
+      const skateDeck = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.58, 8, 16), clayMat("#ed87ab"));
+      skateDeck.rotation.z = Math.PI / 2;
+      skateDeck.scale.set(1, 0.62, 0.48);
+      skateDeck.position.y = 0.16;
+      propSkate.add(skateDeck);
+      for (const side of [-1, 1]) {
+        for (const wheelSide of [-1, 1]) {
+          const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 16), clayMat("#5e4b63"));
+          wheel.rotation.z = Math.PI / 2;
+          wheel.position.set(side * 0.27, 0.07, wheelSide * 0.09);
+          propSkate.add(wheel);
+        }
+      }
+      propGroup.add(propSkate);
+
+      const propSurf = new THREE.Group();
+      const surfBoard = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.05, 10, 18), clayMat("#ef9ebc"));
+      surfBoard.scale.set(1, 1, 0.18);
+      surfBoard.position.set(0, 0.78, 0);
+      propSurf.add(surfBoard);
+      const surfStripe = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.05, 0.035), clayMat("#fff5d5"));
+      surfStripe.position.set(0, 0.78, 0.055);
+      propSurf.add(surfStripe);
+      propGroup.add(propSurf);
+
+      const propMoto = new THREE.Group();
+      for (const x of [-0.38, 0.38]) {
+        const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.055, 12, 24), clayMat("#554455"));
+        wheel.position.set(x, 0.27, 0);
+        propMoto.add(wheel);
+      }
+      const motoBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 0.42, 8, 16), clayMat("#d9779f"));
+      motoBody.rotation.z = Math.PI / 2;
+      motoBody.position.set(0, 0.45, 0);
+      propMoto.add(motoBody);
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.09, 0.22), clayMat("#734d66"));
+      seat.position.set(-0.02, 0.62, 0);
+      propMoto.add(seat);
+      const handle = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.025, 8, 18, Math.PI), clayMat("#8f7184"));
+      handle.position.set(0.28, 0.72, 0);
+      propMoto.add(handle);
+      propGroup.add(propMoto);
+
+      const propScooter = new THREE.Group();
+      for (const x of [-0.25, 0.25]) {
+        const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 10, 18), clayMat("#554455"));
+        wheel.position.set(x, 0.13, 0);
+        propScooter.add(wheel);
+      }
+      const scooterDeck = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.38, 8, 14), clayMat("#b19bd2"));
+      scooterDeck.rotation.z = Math.PI / 2;
+      scooterDeck.position.set(0, 0.24, 0);
+      propScooter.add(scooterDeck);
+      const scooterStem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.72, 12), clayMat("#a78ac7"));
+      scooterStem.position.set(0.25, 0.58, 0);
+      scooterStem.rotation.z = -0.08;
+      propScooter.add(scooterStem);
+      const scooterHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.38, 12), clayMat("#a78ac7"));
+      scooterHandle.rotation.z = Math.PI / 2;
+      scooterHandle.position.set(0.25, 0.94, 0);
+      propScooter.add(scooterHandle);
+      propGroup.add(propScooter);
+
+      const propBall = new THREE.Group();
+      const beachBall = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 18), clayMat("#ef9bb6"));
+      beachBall.position.y = 0.36;
+      propBall.add(beachBall);
+      for (const angle of [0, Math.PI * 2 / 3, Math.PI * 4 / 3]) {
+        const stripe = new THREE.Mesh(new THREE.TorusGeometry(0.225, 0.018, 8, 20), clayMat("#fff4df"));
+        stripe.position.y = 0.36;
+        stripe.rotation.x = angle;
+        propBall.add(stripe);
+      }
+      propGroup.add(propBall);
+
+      const propBasketball = new THREE.Group();
+      const basketball = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), clayMat("#dd9a65"));
+      basketball.position.y = 0.38;
+      propBasketball.add(basketball);
+      const ballLineA = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.012, 8, 28), clayMat("#734b3d"));
+      ballLineA.position.y = 0.38;
+      propBasketball.add(ballLineA);
+      const ballLineB = ballLineA.clone();
+      ballLineB.rotation.x = Math.PI / 2;
+      propBasketball.add(ballLineB);
+      propGroup.add(propBasketball);
 
       // Grupo raíz de Michi
       const rootGroup = new THREE.Group();
@@ -702,6 +804,7 @@
         const head = outfits.find((o) => o.id === equippedItems?.head);
         const neck = outfits.find((o) => o.id === equippedItems?.neck);
         const hands = outfits.find((o) => o.id === equippedItems?.hands);
+        const prop = outfits.find((o) => o.id === equippedItems?.prop);
 
         // Ropa
         const shirtColor = shirt ? shirt.shirt : "#efb3cb";
@@ -736,6 +839,22 @@
         // Patitas / Guantes
         gloveMeshes.forEach((g) => (g.visible = Boolean(hands)));
         if (hands?.gloves) matGlove.color.set(hands.gloves);
+
+        // Accesorios junto a Michi
+        propSkate.visible = prop?.prop === "skate";
+        propSurf.visible = prop?.prop === "surf";
+        propMoto.visible = prop?.prop === "moto";
+        propScooter.visible = prop?.prop === "scooter";
+        propBall.visible = prop?.prop === "ball";
+        propBasketball.visible = prop?.prop === "basketball";
+        if (prop?.propColor) {
+          skateDeck.material.color.set(prop.propColor);
+          surfBoard.material.color.set(prop.propColor);
+          motoBody.material.color.set(prop.propColor);
+          scooterDeck.material.color.set(prop.propColor);
+          beachBall.material.color.set(prop.propColor);
+          basketball.material.color.set(prop.propColor);
+        }
       }
 
       function celebrate() {
@@ -813,7 +932,7 @@
     /* =====================================================================
        LÓGICA DE CALENDARIO, FIREBASE Y GACHAPÓN
        ===================================================================== */
-    const defaultState=()=>({profile:{displayName:"",email:"",updatedAt:"",lastSource:"web"},workEntries:{},coins:{earned:0,bonus:0,available:0,spent:0},unlockedOutfits:[],equippedItems:{shirt:"default",head:null,neck:null,hands:null}});
+    const defaultState=()=>({profile:{displayName:"",email:"",updatedAt:"",lastSource:"web"},workEntries:{},coins:{earned:0,bonus:0,available:0,spent:0},unlockedOutfits:[],equippedItems:{shirt:"default",head:null,neck:null,hands:null,prop:null}});
     const today=new Date();
     let selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
     let shownMonth=new Date(today.getFullYear(),today.getMonth(),1);
@@ -915,7 +1034,7 @@
       clean.coins={earned,bonus,spent,available};
       clean.unlockedOutfits=Array.isArray(raw.unlockedOutfits)?[...new Set(raw.unlockedOutfits.filter(id=>outfits.some(item=>item.id===id)))]:[];
       if(raw.equippedItems&&typeof raw.equippedItems==="object"){
-        for(const slot of ["shirt","head","neck","hands"]){
+        for(const slot of ["shirt","head","neck","hands","prop"]){
           const id=raw.equippedItems[slot],item=outfits.find(outfit=>outfit.id===id);
           if(slot==="shirt"&&id==="default")clean.equippedItems[slot]="default";
           else if(item&&item.slot===slot&&clean.unlockedOutfits.includes(id))clean.equippedItems[slot]=id;
@@ -1006,11 +1125,12 @@
       const head=outfits.find(outfit=>outfit.id===state.equippedItems.head);
       const neck=outfits.find(outfit=>outfit.id===state.equippedItems.neck);
       const hands=outfits.find(outfit=>outfit.id===state.equippedItems.hands);
+      const prop=outfits.find(outfit=>outfit.id===state.equippedItems.prop);
 
       welcomeViewer?.applyEquipped(state.equippedItems);
       stageViewer?.applyEquipped(state.equippedItems);
 
-      $("outfitName").textContent=[shirt,head,neck,hands].filter(Boolean).map(item=>item.name).join(" · ")||"Suéter de inicio";
+      $("outfitName").textContent=[shirt,head,neck,hands,prop].filter(Boolean).map(item=>item.name).join(" · ")||"Suéter de inicio";
     }
     function render(){renderCalendar();renderStats();renderRewards();updateReadyControls();}
     async function applyWorkChange(delta){

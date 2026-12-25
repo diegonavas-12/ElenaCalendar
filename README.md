@@ -46,7 +46,7 @@ users/
       available: 2
       spent: 1
     unlockedOutfits/
-    equippedItems/
+    equippedItems/       // shirt, head, neck, hands y prop
 ```
 
 `workEntries` guarda los minutos trabajados por fecha. Desde aquí se calculan automáticamente los totales diarios, semanales y mensuales. Cada usuario tiene su propio bloque `coins`, con `earned` para las monedas ganadas, `available` para las disponibles y `spent` para las gastadas. Los campos antiguos `highestMilestone`, `coinsSpent` y `entries` se migran y eliminan automáticamente la próxima vez que ese usuario inicia sesión.
@@ -56,7 +56,7 @@ users/
 - Los modos **Rápido**, **Horario** y **Manual** registran o corrigen minutos del día seleccionado.
 - El horario descuenta el descanso. Si la hora final es anterior o igual a la inicial, se interpreta como un turno que termina al día siguiente y se atribuye al día seleccionado.
 - Los totales de semana empiezan en lunes.
-- Una moneda se gana por cada nuevo hito de 7 horas acumuladas. Los hitos ya alcanzados no se retiran al corregir horas; cada tirada cuesta una moneda y desbloquea una prenda distinta.
-- La app usa una portada y una mascota SVG originales; la imagen de referencia externa no se copia dentro del proyecto. El ropero tiene 30 prendas repartidas entre ropa, cabeza, cuello y patitas. Se pueden combinar prendas de distintos espacios y filtrarlas desde el ropero. El sombreado da volumen, pero no es un modelo 3D interactivo.
+- Una moneda se gana por cada nuevo hito de 7 horas acumuladas. Los hitos ya alcanzados no se retiran al corregir horas; cada tirada cuesta una moneda y desbloquea una prenda o accesorio distinto.
+- La app usa una portada y una mascota SVG originales; la imagen de referencia externa no se copia dentro del proyecto. El ropero incluye ropa, accesorios para la cabeza y el cuello, patitas y objetos 3D como patinetas, tablas de surf, motos, scooters y pelotas. Los objetos equipados se muestran junto a Michi y se pueden combinar mediante los filtros del ropero.
 
 En Safari de iOS se puede usar **Compartir → Añadir a pantalla de inicio**. El widget de escritorio queda para una fase posterior.

@@ -22,7 +22,12 @@ La página usa correo y contraseña con Firebase Authentication y Firebase Realt
     "users": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid"
+        ".write": "auth != null && auth.uid === $uid",
+        "coins": {
+          "bonus": {
+            ".validate": "(!data.exists() && newData.val() === 0) || newData.val() === data.val()"
+          }
+        }
       }
     }
   }

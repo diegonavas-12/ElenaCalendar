@@ -153,11 +153,6 @@
           <div class="reward-head"><div><h2 id="rewardTitle" class="reward-title">Un premio por cada 7 horas</h2><p class="reward-copy">Cada 7 horas ganas una monedita para estrenar un conjunto de Michi 🐾</p></div><div class="coin-pill" aria-label="Monedas disponibles"><span aria-hidden="true">🪙</span><span id="coinBalance">0</span></div></div>
           <div class="progress-info"><span id="progressLabel">0 h de 7 h para la próxima moneda</span><span id="progressPercent">0%</span></div><div class="progress-track" role="progressbar" aria-label="Progreso para la próxima moneda" aria-valuemin="0" aria-valuemax="420" aria-valuenow="0"><div id="progressFill" class="progress-fill"></div></div>
           <div class="reward-bottom"><span id="rewardTotal" class="reward-total">0 horas registradas<br>Tu colección empieza aquí.</span><button id="gachaButton" class="gacha-button" type="button" disabled>Probar gachapón · 1 🪙</button></div>
-          <div class="coin-adjust" aria-label="Ajuste manual de monedas">
-            <button id="coinSubtract" type="button" aria-label="Restar monedas">−</button>
-            <input id="coinAmount" type="number" min="1" max="999" step="1" value="1" aria-label="Cantidad de monedas">
-            <button id="coinAdd" type="button" aria-label="Añadir monedas">＋</button>
-          </div>
           <div class="closet">
             <p class="closet-title">El roperito de Michi <span id="closetCount">(0 prendas)</span></p>
             <div id="closetFilters" class="closet-filters" role="group" aria-label="Filtrar prendas">
@@ -914,11 +909,8 @@
       const earned=Math.max(legacyEarned,normalizedEarned,Math.floor(currentMinutes/420));
       const legacySpent=Number.isInteger(raw.coinsSpent)&&raw.coinsSpent>=0?raw.coinsSpent:0;
       const normalizedSpent=raw.coins&&Number.isInteger(raw.coins.spent)&&raw.coins.spent>=0?raw.coins.spent:0;
-      let bonus=raw.coins&&Number.isInteger(raw.coins.bonus)?raw.coins.bonus:0;
       const spent=Math.max(legacySpent,normalizedSpent);
-      if(raw.coins&&raw.coins.bonus===undefined&&Number.isInteger(raw.coins.available)){
-        bonus=raw.coins.available-(earned-spent);
-      }
+      const bonus=raw.coins&&Number.isInteger(raw.coins.bonus)?raw.coins.bonus:0;
       const available=Math.max(0,earned+bonus-spent);
       clean.coins={earned,bonus,spent,available};
       clean.unlockedOutfits=Array.isArray(raw.unlockedOutfits)?[...new Set(raw.unlockedOutfits.filter(id=>outfits.some(item=>item.id===id)))]:[];
@@ -1076,22 +1068,6 @@
       if(duration<=0||duration>1440){showToast("El horario y el descanso no dan un tiempo de trabajo válido.",true);return;}applyWorkChange(duration);
     });
     $("gachaButton").addEventListener("click",pullGacha);
-    async function applyCoinAdjustment(delta){
-      if(!ready)return;
-      const amount=validateWholeNumber($("coinAmount"),1,999,"Ajuste de monedas");
-      if(amount===null)return;
-      try{
-        await saveUserData(current=>{
-          const next=normalizeState(current);
-          next.coins.bonus+=(delta*amount);
-          next.coins.available=Math.max(0,next.coins.earned+next.coins.bonus-next.coins.spent);
-          return next;
-        });
-        showToast(delta>0?"Monedas añadidas manualmente.":"Monedas restadas manualmente.");
-      }catch(error){showToast(`No se pudo ajustar las monedas: ${error.message}`,true);}
-    }
-    $("coinAdd").addEventListener("click",()=>applyCoinAdjustment(1));
-    $("coinSubtract").addEventListener("click",()=>applyCoinAdjustment(-1));
     document.querySelectorAll(".closet-filter").forEach(button=>button.addEventListener("click",()=>{
       closetFilter=button.dataset.slot;
       document.querySelectorAll(".closet-filter").forEach(filter=>{

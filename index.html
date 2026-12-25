@@ -12,7 +12,7 @@
   <style>
     :root{color-scheme:light;--paper:#f6f2e9;--card:#fffdf8;--ink:#292b28;--muted:#898b82;--line:#eeeadf;--green:#587a68;--green-dark:#3f6250;--green-soft:#e8eee8;--shadow:0 12px 36px #403b2c0e;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none;text-rendering:optimizeLegibility}
     *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden;border:0;outline:0}body{margin:0;min-width:320px;background:var(--paper)}button,input{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #9db9a5;outline-offset:3px}.app{width:min(1540px,calc(100% - 64px));margin:auto;padding:28px 0 52px;border:0;outline:0}
-    .topbar,.brand,.sync-pill,.section-heading,.month-controls,.reward-head,.reward-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar{margin-bottom:32px}.brand{justify-content:flex-start;gap:12px}.brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:15px;background:var(--green);color:white;font-size:22px;box-shadow:0 5px 12px #587a6833}.brand-title{margin:0;font:800 17px/1.1 Manrope,sans-serif;letter-spacing:-.5px}.brand-subtitle{margin:4px 0 0;color:var(--muted);font-size:12px}.sync-pill{justify-content:flex-start;max-width:250px;padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:#777771;font-size:12px}.sync-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#d3a959}.sync-pill.connected .sync-dot{background:#6ea17d}.sync-pill.error .sync-dot{background:#cf7565}
+    .topbar,.brand,.sync-pill,.section-heading,.month-controls,.reward-head,.reward-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar{margin-bottom:32px}.brand{justify-content:flex-start;gap:12px}.brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:15px;background:var(--green);color:white;font-size:22px;box-shadow:0 5px 12px #587a6833}.brand-title{margin:0;font:800 17px/1.1 Manrope,sans-serif;letter-spacing:-.5px}.brand-subtitle{margin:4px 0 0;color:var(--muted);font-size:12px}.topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}.sync-pill{justify-content:flex-start;max-width:250px;padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:#777771;font-size:12px}.sync-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#d3a959}.sync-pill.connected .sync-dot{background:#6ea17d}.sync-pill.error .sync-dot{background:#cf7565}.logout-button{min-height:34px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--green-dark);font-size:11px;font-weight:800;cursor:pointer}.logout-button:hover{background:var(--green-soft)}
     .intro{margin-bottom:22px}.eyebrow{margin:0 0 8px;color:var(--green);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}h1{margin:0;font:800 clamp(26px,4vw,36px)/1.2 Manrope,sans-serif;letter-spacing:-1.5px}.intro-copy{max-width:560px;margin:9px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
     .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.9fr);gap:20px;align-items:start}.column{display:grid;gap:20px;min-width:0}.card{min-width:0;padding:22px;border:1px solid #efeee4;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}.section-heading h2{margin:0;font:800 17px/1.3 Manrope,sans-serif;letter-spacing:-.4px}.month-controls{gap:9px}.month-label{min-width:112px;text-align:center;font-size:13px;font-weight:700;text-transform:capitalize}.icon-button{display:grid;width:34px;height:34px;place-items:center;border:1px solid var(--line);border-radius:11px;background:white;cursor:pointer}.icon-button:hover{background:var(--green-soft)}.today-button{padding:8px 11px;border:0;border-radius:10px;background:var(--green-soft);color:var(--green-dark);font-size:11px;font-weight:700;cursor:pointer}
     .calendar{margin-top:20px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekdays{margin-bottom:7px}.weekdays span{padding:7px 0;color:#9a9b91;font-size:10px;font-weight:700;text-align:center;text-transform:uppercase}.day{display:flex;min-height:65px;flex-direction:column;align-items:center;gap:5px;margin:2px;padding:8px 2px 6px;border:1px solid transparent;border-radius:13px;background:transparent;cursor:pointer}.day:hover{background:#f8f6f0}.day-number{display:grid;width:27px;height:27px;place-items:center;border-radius:9px;font-size:12px}.day.outside{color:#c1c1b9}.day.selected{border-color:#dbe5dc;background:#edf2eb}.day.selected .day-number{background:var(--green);color:white;font-weight:700}.day.today:not(.selected) .day-number{box-shadow:inset 0 0 0 1px #91a993;color:var(--green-dark);font-weight:700}.day-hours{min-height:12px;color:var(--green-dark);font-size:9px;font-weight:700;white-space:nowrap}.day.outside .day-hours{color:#b7b7ad}.calendar-caption{display:flex;align-items:center;gap:7px;margin:12px 0 0;color:var(--muted);font-size:11px}.caption-dot{width:7px;height:7px;border-radius:50%;background:#92ae96}
@@ -23,7 +23,7 @@
     @media(max-width:1200px){.app{width:min(1120px,calc(100% - 32px));}.layout{grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr)}.avatar-card{grid-template-columns:138px 1fr}}
     @media(max-width:980px){.app{width:min(760px,calc(100% - 28px))}.layout{grid-template-columns:minmax(0,1fr)}.right-column{grid-template-columns:minmax(0,1fr);align-items:start}.entry-card{grid-row:auto}.avatar-card{grid-template-columns:168px 1fr}.avatar-stage{min-height:220px}}
     @media(max-width:800px){.app{width:min(680px,calc(100% - 24px))}.layout{grid-template-columns:minmax(0,1fr)}.right-column{grid-template-columns:minmax(0,1fr);align-items:start}.entry-card{grid-row:auto}.avatar-card{grid-template-columns:150px 1fr}.avatar-stage{min-height:198px}}
-    @media(max-width:560px){body{overflow-x:hidden}.app{width:min(calc(100% - 20px),440px);padding:14px 0 34px}.topbar{margin-bottom:18px}.sync-pill{max-width:154px;padding:8px 10px;font-size:10px}.brand-subtitle{font-size:10px}.card{padding:14px;border-radius:18px}.right-column{grid-template-columns:minmax(0,1fr)}.entry-card{grid-row:auto}.avatar-card{grid-template-columns:130px 1fr;gap:10px;padding:12px}.avatar-stage{min-height:185px}.day{min-height:57px;gap:3px;margin:1px;padding-top:6px}.day-number{width:25px;height:25px;font-size:11px}.day-hours{font-size:8px}.stats{gap:5px}.stat{padding:10px 7px}.stat-value{font-size:14px}.today-button{padding:8px}.month-label{min-width:92px;font-size:12px}.month-controls{gap:4px}.calendar{overflow:hidden}.weekdays span{font-size:9px}.intro-copy{max-width:100%}}
+    @media(max-width:560px){body{overflow-x:hidden}.app{width:min(calc(100% - 20px),440px);padding:14px 0 34px}.topbar{align-items:flex-start;margin-bottom:18px}.topbar-actions{flex-direction:column;align-items:flex-end;gap:5px}.sync-pill{max-width:154px;padding:8px 10px;font-size:10px}.logout-button{min-height:30px;padding:6px 9px;font-size:10px}.brand-subtitle{font-size:10px}.card{padding:14px;border-radius:18px}.right-column{grid-template-columns:minmax(0,1fr)}.entry-card{grid-row:auto}.avatar-card{grid-template-columns:130px 1fr;gap:10px;padding:12px}.avatar-stage{min-height:185px}.day{min-height:57px;gap:3px;margin:1px;padding-top:6px}.day-number{width:25px;height:25px;font-size:11px}.day-hours{font-size:8px}.stats{gap:5px}.stat{padding:10px 7px}.stat-value{font-size:14px}.today-button{padding:8px}.month-label{min-width:92px;font-size:12px}.month-controls{gap:4px}.calendar{overflow:hidden}.weekdays span{font-size:9px}.intro-copy{max-width:100%}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
   <style>
@@ -128,7 +128,10 @@
   <main id="appRoot" class="app" tabindex="-1" inert aria-hidden="true">
     <header class="topbar">
       <div class="brand"><div class="brand-mark" aria-hidden="true">🌸</div><div><p class="brand-title">Elena · Mi calendario</p><p class="brand-subtitle">Un ratito para ti, y otro para tus logros</p></div></div>
-      <div id="connectionStatus" class="sync-pill" role="status" aria-live="polite"><span class="sync-dot" aria-hidden="true"></span><span id="connectionText">Conectando…</span></div>
+      <div class="topbar-actions">
+        <div id="connectionStatus" class="sync-pill" role="status" aria-live="polite"><span class="sync-dot" aria-hidden="true"></span><span id="connectionText">Conectando…</span></div>
+        <button id="logoutButton" class="logout-button" type="button">Cerrar sesión</button>
+      </div>
     </header>
     <section class="intro">
       <div class="intro-content"><p class="eyebrow">Tu tiempo, a tu manera</p><h1>Hola, Elena</h1><p class="intro-copy">Apunta tus horas como prefieras, mira cómo va tu mes y celebra cada pequeño logro con Michi.</p></div>
@@ -820,6 +823,7 @@
     let selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
     let shownMonth=new Date(today.getFullYear(),today.getMonth(),1);
     let state=defaultState(),ready=false,quickMinutes=30,saveUserData,toastTimer,closetFilter="all";
+    let sessionStarted=false,firebaseAuth=null,firebaseSignOut=null;
     const demoMode=new URLSearchParams(location.search).has("demo");
     const $=(id)=>document.getElementById(id);
     const dateKey=(date)=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
@@ -829,12 +833,33 @@
     const monthName=(date)=>new Intl.DateTimeFormat("es-ES",{month:"long",year:"numeric"}).format(date);
     const longDate=(date)=>new Intl.DateTimeFormat("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);
     function enterApp(){
+      sessionStarted=true;
       $("authScreen").hidden=true;
       $("welcomeScreen").hidden=true;
       $("appRoot").inert=false;
       $("appRoot").removeAttribute("aria-hidden");
       $("appRoot").focus({preventScroll:true});
       stageViewer?.celebrate();
+    }
+    function showAuthScreen(){
+      sessionStarted=false;
+      ready=false;
+      $("appRoot").inert=true;
+      $("appRoot").setAttribute("aria-hidden","true");
+      $("welcomeScreen").hidden=true;
+      $("authScreen").hidden=false;
+      $("authPassword").value="";
+      $("authError").textContent="";
+      $("authEmail").focus();
+    }
+    function showWelcomeScreen(){
+      sessionStarted=false;
+      ready=false;
+      $("appRoot").inert=true;
+      $("appRoot").setAttribute("aria-hidden","true");
+      $("authScreen").hidden=true;
+      $("welcomeScreen").hidden=false;
+      $("enterApp").focus();
     }
     function openAuthFromWelcome(){
       if(demoMode){enterApp();return;}
@@ -843,6 +868,27 @@
       $("authEmail").focus();
     }
     $("welcomeScreen").addEventListener("click",openAuthFromWelcome);
+    $("logoutButton").addEventListener("click",async()=>{
+      if(demoMode){
+        showWelcomeScreen();
+        setConnection("Modo de prueba · solo aquí","connected");
+        showToast("Has salido del modo de prueba.");
+        return;
+      }
+      if(!firebaseAuth||!firebaseSignOut){
+        showAuthScreen();
+        setConnection("Inicia sesión para guardar","error");
+        return;
+      }
+      try{
+        await firebaseSignOut(firebaseAuth);
+        showAuthScreen();
+        setConnection("Sesión cerrada","error");
+        showToast("Sesión cerrada correctamente.");
+      }catch(error){
+        showToast(`No se pudo cerrar la sesión: ${error.message}`,true);
+      }
+    });
     window.scrollTo(0,0);
     $("enterApp").focus();
     document.addEventListener("keydown",event=>{
@@ -1071,9 +1117,13 @@
           import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")
         ]);
         const app=appModule.initializeApp(firebaseConfig),auth=authModule.getAuth(app),database=databaseModule.getDatabase(app);
+        firebaseAuth=auth;
+        firebaseSignOut=authModule.signOut;
         authModule.onAuthStateChanged(auth,async user=>{
           if(!user){
             ready=false;setConnection("Inicia sesión para guardar","error");
+            state=defaultState();render();
+            if(sessionStarted)showAuthScreen();
             return;
           }
           const userRef=databaseModule.ref(database,`users/${user.uid}`);

@@ -18,7 +18,7 @@
     .calendar{margin-top:20px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekdays{margin-bottom:7px}.weekdays span{padding:7px 0;color:#9a9b91;font-size:10px;font-weight:700;text-align:center;text-transform:uppercase}.day{display:flex;min-height:65px;flex-direction:column;align-items:center;gap:5px;margin:2px;padding:8px 2px 6px;border:1px solid transparent;border-radius:13px;background:transparent;cursor:pointer}.day:hover{background:#f8f6f0}.day-number{display:grid;width:27px;height:27px;place-items:center;border-radius:9px;font-size:12px}.day.outside{color:#c1c1b9}.day.selected{border-color:#dbe5dc;background:#edf2eb}.day.selected .day-number{background:var(--green);color:white;font-weight:700}.day.today:not(.selected) .day-number{box-shadow:inset 0 0 0 1px #91a993;color:var(--green-dark);font-weight:700}.day-hours{min-height:12px;color:var(--green-dark);font-size:9px;font-weight:700;white-space:nowrap}.day.outside .day-hours{color:#b7b7ad}.calendar-caption{display:flex;align-items:center;gap:7px;margin:12px 0 0;color:var(--muted);font-size:11px}.caption-dot{width:7px;height:7px;border-radius:50%;background:#92ae96}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{min-width:0;padding:13px 12px;border-radius:15px;background:#f8f6f0}.stat:nth-child(2){background:#edf2eb}.stat:nth-child(3){background:#fbf0e9}.stat-label{display:block;margin-bottom:6px;color:#85867e;font-size:10px;font-weight:600}.stat-value{display:block;font:800 clamp(15px,2vw,20px)/1.1 Manrope,sans-serif;letter-spacing:-.5px;white-space:nowrap}.stat-date{display:block;margin-top:5px;color:#9a9a91;font-size:9px}
     .entry-card{padding:21px}.selected-date{margin:5px 0 16px;color:var(--muted);font-size:12px;text-transform:capitalize}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:13px;background:#f5f3ed}.tab{padding:9px 4px;border:0;border-radius:10px;background:transparent;color:#85867e;font-size:11px;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:white;color:var(--green-dark);box-shadow:0 2px 7px #3b3b3010}.entry-panel{min-height:175px;padding-top:17px}.entry-panel[hidden]{display:none}.panel-hint{margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.5}.quick-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action-button{min-height:43px;border:0;border-radius:12px;background:var(--green);color:white;font-size:12px;font-weight:700;cursor:pointer}.action-button:hover:not(:disabled){background:var(--green-dark)}.action-button.secondary{background:#f3e8e2;color:#905f50}.action-button:disabled{opacity:.48;cursor:not-allowed}.duration-label{margin:14px 0 7px;color:#84867e;font-size:10px;font-weight:700}.durations{display:flex;flex-wrap:wrap;gap:6px}.duration{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:white;color:#77796f;font-size:10px;cursor:pointer}.duration.active{border-color:#b9cbb9;background:var(--green-soft);color:var(--green-dark);font-weight:700}.field-row{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.field{display:grid;gap:6px;color:#77796f;font-size:10px;font-weight:700}.field input{width:100%;min-width:0;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font-size:13px}.schedule-row{grid-template-columns:repeat(3,1fr)}.panel-submit{width:100%;margin-top:12px}
-    .reward-card{overflow:hidden;background:#f1f3eb}.reward-head{align-items:flex-start}.reward-title{margin:0;font:800 17px/1.3 Manrope,sans-serif;letter-spacing:-.4px}.reward-copy{margin:6px 0 0;color:#777d71;font-size:11px;line-height:1.55}.coin-pill{display:flex;flex:none;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e8d9ae;border-radius:99px;background:#fbf2d7;color:#75602d;font-size:11px;font-weight:700}.progress-info{display:flex;justify-content:space-between;gap:8px;margin:18px 0 7px;color:#7e8277;font-size:10px}.progress-track{height:7px;overflow:hidden;border-radius:99px;background:#dfe5da}.progress-fill{width:0;height:100%;border-radius:inherit;background:#789a7d;transition:width .3s}.reward-bottom{margin-top:15px}.reward-total{color:#747a70;font-size:10px;line-height:1.5}.gacha-button{min-width:132px;padding:11px 13px;border:0;border-radius:12px;background:#d08b6e;color:white;font-size:11px;font-weight:700;cursor:pointer}.gacha-button:hover:not(:disabled){background:#bd765b}.gacha-button:disabled{background:#c8c8bc;cursor:not-allowed}.closet{margin-top:19px;padding-top:16px;border-top:1px solid #dfe4d9}.closet-title{margin:0 0 10px;color:#75796f;font-size:10px;font-weight:700}.closet-list{display:flex;flex-wrap:wrap;gap:7px}.closet-item{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e2e5dc;border-radius:10px;background:#fafbf7;color:#62685f;font-size:10px;cursor:pointer}.closet-item.active{border-color:#91aa92;background:#e8eee5;color:#41634b;font-weight:700}.closet-empty{color:#888b80;font-size:10px}
+    .reward-card{overflow:hidden;background:#f1f3eb}.reward-head{align-items:flex-start}.reward-title{margin:0;font:800 17px/1.3 Manrope,sans-serif;letter-spacing:-.4px}.reward-copy{margin:6px 0 0;color:#777d71;font-size:11px;line-height:1.55}.coin-pill{display:flex;flex:none;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e8d9ae;border-radius:99px;background:#fbf2d7;color:#75602d;font-size:11px;font-weight:700}.progress-info{display:flex;justify-content:space-between;gap:8px;margin:18px 0 7px;color:#7e8277;font-size:10px}.progress-track{height:7px;overflow:hidden;border-radius:99px;background:#dfe5da}.progress-fill{width:0;height:100%;border-radius:inherit;background:#789a7d;transition:width .3s}.reward-bottom{margin-top:15px}.reward-total{color:#747a70;font-size:10px;line-height:1.5}.gacha-button{min-width:132px;padding:11px 13px;border:0;border-radius:12px;background:#d08b6e;color:white;font-size:11px;font-weight:700;cursor:pointer}.gacha-button:hover:not(:disabled){background:#bd765b}.gacha-button:disabled{background:#c8c8bc;cursor:not-allowed}.coin-adjust{display:flex;align-items:center;gap:6px;margin-top:10px}.coin-adjust input{width:64px;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:white;text-align:center}.coin-adjust button{min-width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer}.coin-adjust button:hover{background:var(--green-soft)}.closet{margin-top:19px;padding-top:16px;border-top:1px solid #dfe4d9}.closet-title{margin:0 0 10px;color:#75796f;font-size:10px;font-weight:700}.closet-list{display:flex;flex-wrap:wrap;gap:7px}.closet-item{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e2e5dc;border-radius:10px;background:#fafbf7;color:#62685f;font-size:10px;cursor:pointer}.closet-item.active{border-color:#91aa92;background:#e8eee5;color:#41634b;font-weight:700}.closet-empty{color:#888b80;font-size:10px}
     .avatar-card{display:grid;grid-template-columns:minmax(130px,.85fr) 1.15fr;align-items:center;gap:14px;padding:14px 17px;border:1px solid #f0e6dc;border-radius:19px;background:#fff8f1}.avatar-stage{display:grid;min-height:178px;place-items:center;overflow:hidden;border-radius:15px;background:#f7e9dc}.avatar-info h2{margin:0;font:800 15px/1.3 Manrope,sans-serif}.avatar-info p{margin:7px 0 0;color:#8c8279;font-size:10px;line-height:1.5}.outfit-name{display:inline-block;margin-top:10px;padding:6px 8px;border-radius:8px;background:white;color:#746456;font-size:10px;font-weight:700}.footer-note{margin:22px 4px 0;color:#9b9b91;font-size:10px;line-height:1.6;text-align:center}.toast{position:fixed;z-index:3;right:20px;bottom:max(20px,env(safe-area-inset-bottom));max-width:min(370px,calc(100vw - 40px));padding:13px 16px;border:1px solid #e4e6dc;border-radius:13px;background:#fffdf8;box-shadow:0 10px 35px #39392e1a;color:#434a40;font-size:12px;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translateY(0)}.toast.error{border-color:#edc9bd;color:#995849}
     @media(max-width:1200px){.app{width:min(1120px,calc(100% - 32px));}.layout{grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr)}.avatar-card{grid-template-columns:138px 1fr}}
     @media(max-width:980px){.app{width:min(760px,calc(100% - 28px))}.layout{grid-template-columns:minmax(0,1fr)}.right-column{grid-template-columns:minmax(0,1fr);align-items:start}.entry-card{grid-row:auto}.avatar-card{grid-template-columns:168px 1fr}.avatar-stage{min-height:220px}}
@@ -150,6 +150,11 @@
           <div class="reward-head"><div><h2 id="rewardTitle" class="reward-title">Un premio por cada 7 horas</h2><p class="reward-copy">Cada 7 horas ganas una monedita para estrenar un conjunto de Michi 🐾</p></div><div class="coin-pill" aria-label="Monedas disponibles"><span aria-hidden="true">🪙</span><span id="coinBalance">0</span></div></div>
           <div class="progress-info"><span id="progressLabel">0 h de 7 h para la próxima moneda</span><span id="progressPercent">0%</span></div><div class="progress-track" role="progressbar" aria-label="Progreso para la próxima moneda" aria-valuemin="0" aria-valuemax="420" aria-valuenow="0"><div id="progressFill" class="progress-fill"></div></div>
           <div class="reward-bottom"><span id="rewardTotal" class="reward-total">0 horas registradas<br>Tu colección empieza aquí.</span><button id="gachaButton" class="gacha-button" type="button" disabled>Probar gachapón · 1 🪙</button></div>
+          <div class="coin-adjust" aria-label="Ajuste manual de monedas">
+            <button id="coinSubtract" type="button" aria-label="Restar monedas">−</button>
+            <input id="coinAmount" type="number" min="1" max="999" step="1" value="1" aria-label="Cantidad de monedas">
+            <button id="coinAdd" type="button" aria-label="Añadir monedas">＋</button>
+          </div>
           <div class="closet">
             <p class="closet-title">El roperito de Michi <span id="closetCount">(0 prendas)</span></p>
             <div id="closetFilters" class="closet-filters" role="group" aria-label="Filtrar prendas">
@@ -810,7 +815,7 @@
     /* =====================================================================
        LÓGICA DE CALENDARIO, FIREBASE Y GACHAPÓN
        ===================================================================== */
-    const defaultState=()=>({workEntries:{},coins:{earned:0,available:0,spent:0},unlockedOutfits:[],equippedItems:{shirt:"default",head:null,neck:null,hands:null}});
+    const defaultState=()=>({profile:{displayName:"",email:"",updatedAt:"",lastSource:"web"},workEntries:{},coins:{earned:0,bonus:0,available:0,spent:0},unlockedOutfits:[],equippedItems:{shirt:"default",head:null,neck:null,hands:null}});
     const today=new Date();
     let selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
     let shownMonth=new Date(today.getFullYear(),today.getMonth(),1);
@@ -847,6 +852,14 @@
     function normalizeState(raw){
       const clean=defaultState();
       if(!raw||typeof raw!=="object")return clean;
+      if(raw.profile&&typeof raw.profile==="object"){
+        clean.profile={
+          displayName:typeof raw.profile.displayName==="string"?raw.profile.displayName:"",
+          email:typeof raw.profile.email==="string"?raw.profile.email:"",
+          updatedAt:typeof raw.profile.updatedAt==="string"?raw.profile.updatedAt:"",
+          lastSource:typeof raw.profile.lastSource==="string"?raw.profile.lastSource:"web"
+        };
+      }
       const workEntries=raw.workEntries||raw.entries;
       if(workEntries&&typeof workEntries==="object")for(const [key,value] of Object.entries(workEntries))if(/^\d{4}-\d{2}-\d{2}$/.test(key)&&Number.isInteger(value)&&value>=0&&value<=1440)clean.workEntries[key]=value;
       const currentMinutes=totalMinutes(clean.workEntries);
@@ -855,8 +868,13 @@
       const earned=Math.max(legacyEarned,normalizedEarned,Math.floor(currentMinutes/420));
       const legacySpent=Number.isInteger(raw.coinsSpent)&&raw.coinsSpent>=0?raw.coinsSpent:0;
       const normalizedSpent=raw.coins&&Number.isInteger(raw.coins.spent)&&raw.coins.spent>=0?raw.coins.spent:0;
-      const spent=Math.min(earned,Math.max(legacySpent,normalizedSpent));
-      clean.coins={earned,available:earned-spent,spent};
+      let bonus=raw.coins&&Number.isInteger(raw.coins.bonus)?raw.coins.bonus:0;
+      const spent=Math.max(legacySpent,normalizedSpent);
+      if(raw.coins&&raw.coins.bonus===undefined&&Number.isInteger(raw.coins.available)){
+        bonus=raw.coins.available-(earned-spent);
+      }
+      const available=Math.max(0,earned+bonus-spent);
+      clean.coins={earned,bonus,spent,available};
       clean.unlockedOutfits=Array.isArray(raw.unlockedOutfits)?[...new Set(raw.unlockedOutfits.filter(id=>outfits.some(item=>item.id===id)))]:[];
       if(raw.equippedItems&&typeof raw.equippedItems==="object"){
         for(const slot of ["shirt","head","neck","hands"]){
@@ -965,7 +983,7 @@
           const next=normalizeState(current),value=Math.max(0,Math.min(1440,(next.workEntries[key]||0)+delta));
           if(value===0)delete next.workEntries[key];else next.workEntries[key]=value;
           next.coins.earned=Math.max(next.coins.earned,Math.floor(totalMinutes(next.workEntries)/420));
-          next.coins.available=next.coins.earned-next.coins.spent;
+          next.coins.available=Math.max(0,next.coins.earned+next.coins.bonus-next.coins.spent);
           return next;
         });
         const earned=state.coins.earned-before,actualChange=(state.workEntries[key]||0)-previous;
@@ -981,9 +999,9 @@
       let prize=null;
       try{
         await saveUserData(current=>{
-          const next=normalizeState(current);if(next.coins.available<1)return null;
-          const available=outfits.filter(item=>!next.unlockedOutfits.includes(item.id));if(!available.length)return null;
-          prize=available[Math.floor(Math.random()*available.length)];next.coins.spent+=1;next.coins.available=next.coins.earned-next.coins.spent;next.unlockedOutfits.push(prize.id);next.equippedItems[prize.slot]=prize.id;return next;
+          const next=normalizeState(current);if(next.coins.available<1)return undefined;
+          const available=outfits.filter(item=>!next.unlockedOutfits.includes(item.id));if(!available.length)return undefined;
+          prize=available[Math.floor(Math.random()*available.length)];next.coins.spent+=1;next.coins.available=Math.max(0,next.coins.earned+next.coins.bonus-next.coins.spent);next.unlockedOutfits.push(prize.id);next.equippedItems[prize.slot]=prize.id;return next;
         });
         if(prize){
           stageViewer?.celebrate();
@@ -1012,6 +1030,22 @@
       if(duration<=0||duration>1440){showToast("El horario y el descanso no dan un tiempo de trabajo válido.",true);return;}applyWorkChange(duration);
     });
     $("gachaButton").addEventListener("click",pullGacha);
+    async function applyCoinAdjustment(delta){
+      if(!ready)return;
+      const amount=validateWholeNumber($("coinAmount"),1,999,"Ajuste de monedas");
+      if(amount===null)return;
+      try{
+        await saveUserData(current=>{
+          const next=normalizeState(current);
+          next.coins.bonus+=(delta*amount);
+          next.coins.available=Math.max(0,next.coins.earned+next.coins.bonus-next.coins.spent);
+          return next;
+        });
+        showToast(delta>0?"Monedas añadidas manualmente.":"Monedas restadas manualmente.");
+      }catch(error){showToast(`No se pudo ajustar las monedas: ${error.message}`,true);}
+    }
+    $("coinAdd").addEventListener("click",()=>applyCoinAdjustment(1));
+    $("coinSubtract").addEventListener("click",()=>applyCoinAdjustment(-1));
     document.querySelectorAll(".closet-filter").forEach(button=>button.addEventListener("click",()=>{
       closetFilter=button.dataset.slot;
       document.querySelectorAll(".closet-filter").forEach(filter=>{
@@ -1043,23 +1077,23 @@
             return;
           }
           const userRef=databaseModule.ref(database,`users/${user.uid}`);
+          const profile={
+            displayName:typeof user.displayName==="string"&&user.displayName.trim()?user.displayName.trim():String(user.email||"").split("@")[0],
+            email:user.email||"",
+            updatedAt:new Date().toISOString(),
+            lastSource:"web"
+          };
+          databaseModule.update(databaseModule.ref(database,`users/${user.uid}/profile`),profile).catch(error=>{
+            showToast(`No se pudo actualizar el perfil: ${error.message}`,true);
+          });
           saveUserData=async update=>{
-            const result=await databaseModule.runTransaction(userRef,current=>update(normalizeState(current)));
+            const result=await databaseModule.runTransaction(userRef,current=>update(normalizeState(current)),{applyLocally:false});
             if(!result.committed)throw new Error("La actualización no se pudo completar. Comprueba tus monedas y vuelve a intentarlo.");
             state=normalizeState(result.snapshot.val());render();return state;
           };
           databaseModule.onValue(userRef,snapshot=>{
             const raw=snapshot.val(),normalized=normalizeState(raw);
             state=normalized;ready=true;setConnection("Guardado en Firebase","connected");render();
-            const needsSchemaUpdate=!raw||raw.workEntries===undefined||raw.coins===undefined||
-              raw.entries!==undefined||raw.highestMilestone!==undefined||raw.coinsSpent!==undefined||
-              normalized.coins.available!==raw?.coins?.available||normalized.coins.earned!==raw?.coins?.earned||
-              normalized.coins.spent!==raw?.coins?.spent;
-            if(needsSchemaUpdate){
-              databaseModule.set(userRef,normalized).catch(error=>{
-                ready=false;setConnection("Error de acceso a Firebase","error");showToast(`No se pudo ordenar los datos existentes: ${error.message}`,true);render();
-              });
-            }
           },error=>{
             ready=false;setConnection("Error de acceso a Firebase","error");showToast(`Firebase no permite leer tus datos: ${error.message}. Revisa la configuración y las reglas de la base de datos.`,true);render();
           });

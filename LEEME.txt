@@ -1,0 +1,35 @@
+🌸 WIDGET KAWAII DE ELENA & MICHI 🌸
+=====================================
+
+Este paquete instala un widget flotante en la barra de tareas de Windows 10/11
+sincronizado en tiempo real con la web de Elena (Firebase Auth + Realtime Database).
+
+CONTENIDO:
+- elena_michi_widget.pyw      -> El widget completo (sin librerias externas).
+- Instalar_Widget_Elena.bat   -> Instalador con doble clic (si el portatil tiene Python).
+- Compilar_a_EXE_Opcional.bat -> Convierte el widget en un .exe independiente para el
+                                 portatil de Elena aunque ella NO tenga Python instalado.
+- Desinstalar_Widget_Elena.bat-> Elimina el widget y quita el arranque automatico.
+
+COMO USARLO (2 OPCIONES):
+
+OPCIÓN A - Si Elena NO tiene Python en su portátil (RECOMENDADA):
+1. En TU ordenador (donde ya tienes Python), haz doble clic en:
+   "Compilar_a_EXE_Opcional.bat"
+2. Se generará "dist\ElenaMichiWidget.exe".
+3. Pásale ese único .exe a Elena, guárdalo en una carpeta fija (ej. Documentos)
+   y dale doble clic. ¡Listo! Se quedará anclado en su barra de tareas y activará
+   el arranque automático al encender el portátil.
+
+OPCIÓN B - Si Elena SÍ tiene Python instalado:
+1. Descomprime la carpeta y haz doble clic en "Instalar_Widget_Elena.bat".
+2. Se instalará en %LOCALAPPDATA%\ElenaMichiWidget, activará el auto-arranque y
+   se abrirá al instante.
+
+PRIMER USO:
+1. Haz clic en la cápsula de Michi en la barra de tareas para desplegar el panel.
+2. Inicia sesión con el mismo correo y contraseña que usa en la web.
+   Solo se pide UNA VEZ; a partir de ahí se reconecta sola al encender el portátil.
+3. Puedes arrastrar la cápsula a cualquier punto de la barra de tareas, sumar/restar
+   horas (Rápido, Horario o Manual), consultar Hoy/Semana/Mes, abrir cápsulas del
+   gachapón y abrir la web completa pulsando el icono 🌐.
